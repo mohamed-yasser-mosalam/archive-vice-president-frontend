@@ -45,7 +45,6 @@ export class LastExportPaginationComponent implements OnInit {
   ngOnInit(): void {
     this.route.queryParams.subscribe(params => {
       this.page = +params['page'] || 1;
-      this.loadCollectionSize();
       this.getExportCount();
       this.showExportFile();
       this.form();
@@ -82,22 +81,6 @@ export class LastExportPaginationComponent implements OnInit {
   ) {
   }
 
-  // Load the collection size from local storage
-  loadCollectionSize() {
-    const savedSize = localStorage.getItem('collectionSize');
-    if (savedSize) {
-      this.pageLength = parseInt(savedSize, 10);
-    }
-  }
-
-  // Save the collection size to local storage
-  saveCollectionSize(size
-                       :
-                       number
-  ) {
-    localStorage.setItem('collectionSize', size.toString());
-  }
-
   showExportFile()
     :
     void {
@@ -120,7 +103,6 @@ export class LastExportPaginationComponent implements OnInit {
     void {
     this.serviceExport.getLastExportNumber().subscribe((numberOfExportFiles: any) => {
       this.pageLength = numberOfExportFiles;
-      this.saveCollectionSize(this.pageLength); // Save the collection size whenever it changes
     });
   }
 

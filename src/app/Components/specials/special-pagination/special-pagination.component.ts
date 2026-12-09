@@ -45,7 +45,6 @@ export class SpecialPaginationComponent implements OnInit {
   ngOnInit(): void {
     this.route.queryParams.subscribe(params => {
       this.page = +params['page'] || 1;
-      this.loadCollectionSize();
       this.getSpecialCount();
       this.showSpecialFile();
       this.specialService.getSpecialsByPagination(this.page).subscribe((result) => {
@@ -87,21 +86,11 @@ export class SpecialPaginationComponent implements OnInit {
       this.no=this.showSpecials.no;
     });
   }
-  loadCollectionSize() {
-    const savedSize = localStorage.getItem('collectionSize');
-    if (savedSize) {
-      this.pageLength = parseInt(savedSize, 10);
-    }
-  }
 
-  saveCollectionSize(size: number) {
-    localStorage.setItem('collectionSize', size.toString());
-  }
 
   getSpecialCount() {
     this.specialService.getSpecialNumber().subscribe((numberOfSpecialFiles: any) => {
       this.pageLength = numberOfSpecialFiles;
-      this.saveCollectionSize(this.pageLength);
     });
   }
 

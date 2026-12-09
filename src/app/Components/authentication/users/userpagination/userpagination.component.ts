@@ -15,7 +15,7 @@ import {Role} from "../../../../Models/roles/role";
   styleUrls: ['./userpagination.component.css']
 })
 export class UserpaginationComponent implements OnInit {
-  page = this.routes.snapshot.params['page'];
+  page = +this.routes.snapshot.params['page'];
   pageLength: number;
   size:number=1
   isActive:number
@@ -35,7 +35,6 @@ export class UserpaginationComponent implements OnInit {
   })
 
   ngOnInit(): void {
-    this.pageLength = localStorage.getItem('collectionsize') ? parseInt(localStorage.getItem('collectionsize')!) : 0;
     this.getCountOfUsers();
     this.showUserById()
     this.userService.getUserById(this.id)
@@ -111,7 +110,6 @@ export class UserpaginationComponent implements OnInit {
   getCountOfUsers(){
     this.userService.getCountOfUser().subscribe((result:any)=>{
       this.pageLength=result;
-      localStorage.setItem('collectionsize', this.pageLength.toString());
 
     })
   }

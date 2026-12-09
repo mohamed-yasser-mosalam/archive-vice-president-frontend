@@ -51,23 +51,13 @@ export class ExportPaginationComponent implements OnInit {
   ngOnInit(): void {
     this.route.queryParams.subscribe(params => {
       this.page = +params['page'] || 1;
-      this.loadCollectionSize();
       this.getExportCount();
       this.showExportFile();
       this.form();
     });
   }
 
-  loadCollectionSize() {
-    const savedSize = localStorage.getItem('collectionSize');
-    if (savedSize) {
-      this.pageLength = parseInt(savedSize, 10);
-    }
-  }
 
-  saveCollectionSize(size: number) {
-    localStorage.setItem('collectionSize', size.toString());
-  }
 
   form() {
     this.exportService.getExportByPagination(this.page).subscribe((result) => {
@@ -108,7 +98,6 @@ export class ExportPaginationComponent implements OnInit {
   getExportCount(): void {
     this.exportService.getExportNumber().subscribe((numberOfExportFiles: any) => {
       this.pageLength = numberOfExportFiles;
-      this.saveCollectionSize(this.pageLength);
     });
   }
 

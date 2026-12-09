@@ -46,7 +46,6 @@ export class DeanDecisionPaginationComponent implements OnInit {
   ngOnInit() {
     this.route.queryParams.subscribe(params => {
       this.page = +params['page'] || 1;
-      this.loadCollectionSize();
       this.form();
       this.getDeanDecisionByPage();
       this.getNumberOfDeanDecision();
@@ -68,18 +67,7 @@ export class DeanDecisionPaginationComponent implements OnInit {
     });
   }
 
-  // Load the collection size from local storage
-  loadCollectionSize() {
-    const savedSize = localStorage.getItem('collectionSize');
-    if (savedSize) {
-      this.pageLength = parseInt(savedSize, 10);
-    }
-  }
 
-  // Save the collection size to local storage
-  saveCollectionSize(size: number) {
-    localStorage.setItem('collectionSize', size.toString());
-  }
 
   getDeanDecisionByPage() {
     this.deanDecisionService.getDeanDecisionByPage(this.page).subscribe((deanDecision: any) => {
@@ -128,7 +116,6 @@ export class DeanDecisionPaginationComponent implements OnInit {
   getNumberOfDeanDecision() {
     this.deanDecisionService.getNumberOfDeanDecision().subscribe((numberOfDeanDecision: any) => {
       this.pageLength = numberOfDeanDecision;
-      this.saveCollectionSize(this.pageLength); // Save the collection size whenever it changes
     });
   }
 

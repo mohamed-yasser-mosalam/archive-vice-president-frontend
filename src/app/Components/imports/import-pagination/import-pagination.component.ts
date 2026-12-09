@@ -53,23 +53,13 @@ export class ImportPaginationComponent implements OnInit {
   ngOnInit(): void {
     this.route.queryParams.subscribe(params => {
       this.page = +params['page'] || 1;
-      this.loadCollectionSize();
       this.getImportCount();
       this.showImportFile();
       this.form();
     });
   }
 
-  loadCollectionSize() {
-    const savedSize = localStorage.getItem('collectionSize');
-    if (savedSize) {
-      this.pageLength = parseInt(savedSize, 10);
-    }
-  }
 
-  saveCollectionSize(size: number) {
-    localStorage.setItem('collectionSize', size.toString());
-  }
 
   form() {
     this.importService.getImportPagination(this.page).subscribe((result) => {
@@ -111,7 +101,6 @@ export class ImportPaginationComponent implements OnInit {
   getImportCount() {
     this.importService.getImportNumber().subscribe((numberOfImportFiles: any) => {
       this.pageLength = numberOfImportFiles;
-      this.saveCollectionSize(this.pageLength);
     });
   }
 

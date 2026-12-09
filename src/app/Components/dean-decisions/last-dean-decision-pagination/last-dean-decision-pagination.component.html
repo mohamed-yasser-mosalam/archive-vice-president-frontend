@@ -43,7 +43,7 @@
 
 
           <div class="detail-pager">
-            <ngb-pagination [(page)]="page" [pageSize]="size" [collectionSize]="pageLength"
+            <ngb-pagination *ngIf="pageLength" [(page)]="page" [pageSize]="size" [collectionSize]="pageLength"
                             (pageChange)="change($event)"
                             [maxSize]="1" [boundaryLinks]="true" [ellipses]="false" [rotate]="false">
             </ngb-pagination>

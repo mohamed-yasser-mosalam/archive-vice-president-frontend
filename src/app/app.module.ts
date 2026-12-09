@@ -67,6 +67,9 @@ import {MainComponentsComponent} from "./Components/main-components/main-compone
 import {NavbarComponent} from "./Components/main-components/navbar/navbar.component";
 import {SidebarComponent} from "./Components/main-components/sidebar/sidebar.component";
 import {WelcomeComponent} from "./Components/main-components/welcome/welcome.component";
+import {DashboardInsightsComponent} from "./Components/main-components/dashboard-insights/dashboard-insights.component";
+import {BarListComponent} from "./Components/main-components/dashboard-insights/bar-list/bar-list.component";
+import {ColumnChartComponent} from "./Components/main-components/dashboard-insights/column-chart/column-chart.component";
 import {BackupManagementComponent} from './Components/main-components/backup-management/backup-management.component';
 import {ToolsComponent} from "./Components/main-components/tools/tools.component";
 import {ExportFilesComponent} from "./Components/exports/export-files/export-files.component";
@@ -146,6 +149,9 @@ export function loadPermissions(perms: PermissionService) {
     NavbarComponent,
     SidebarComponent,
     WelcomeComponent,
+    DashboardInsightsComponent,
+    BarListComponent,
+    ColumnChartComponent,
     ToolsComponent,
     BackupManagementComponent,
     ExportFilesComponent,

@@ -1,0 +1,327 @@
+:host {
+  display: block;
+  /* status colours: reserved for state, always shown with an icon and a word */
+  --st-good: var(--success);
+  --st-good-bg: var(--success-50);
+  --st-warning: var(--warning);
+  --st-warning-bg: var(--warning-50);
+  --st-serious: #c2410c;
+  --st-serious-bg: #fff7ed;
+  --st-critical: var(--danger);
+  --st-critical-bg: var(--danger-50);
+}
+
+:host-context(html[data-theme="dark"]) {
+  --st-serious: #fb923c;
+  --st-serious-bg: #2b1a10;
+}
+
+.insights {
+  margin-top: 8px;
+}
+
+.insights-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 20px;
+  margin-bottom: 4px;
+  border-top: 1px solid var(--border);
+}
+
+.insights-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.insights-year {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.insights-section {
+  margin: 26px 0 12px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text-secondary);
+  letter-spacing: .2px;
+}
+
+.insights-message {
+  margin-top: 16px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--text-secondary);
+}
+
+.insights-loading {
+  padding: 32px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.is-loading {
+  opacity: .55;
+  transition: opacity .2s ease;
+  pointer-events: none;
+}
+
+/* ---------- metric tiles ---------- */
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.metric {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  color: var(--text);
+}
+
+.metric-link {
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.metric-link:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.metric-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.metric-value {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-value small {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.metric-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.metric .health {
+  position: absolute;
+  top: 14px;
+  inset-inline-end: 14px;
+}
+
+/* ---------- status badge ---------- */
+.health {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 9px 1px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.health-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.health-good     { color: var(--st-good);     background: var(--st-good-bg); }
+.health-warning  { color: var(--st-warning);  background: var(--st-warning-bg); }
+.health-serious  { color: var(--st-serious);  background: var(--st-serious-bg); }
+.health-critical { color: var(--st-critical); background: var(--st-critical-bg); }
+
+/* ---------- overdue aging ---------- */
+.aging {
+  margin-bottom: 16px;
+}
+
+.aging-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 16px 20px 20px;
+}
+
+.aging-cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  transition: border-color .15s ease;
+}
+
+.aging-cell:hover {
+  border-color: currentColor;
+}
+
+.aging-range {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.aging-cell strong {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- panel grids ---------- */
+.chart-panel {
+  margin-bottom: 16px;
+}
+
+.insight-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.insight-grid.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.insight-grid.wide-first {
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+}
+
+.insight-grid .card-panel {
+  min-width: 0;
+}
+
+.panel-table-wrap {
+  max-height: 340px;
+  overflow: auto;
+}
+
+.data-table td.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.share {
+  margin-inline-start: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.text-danger-soft {
+  color: var(--danger);
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+/* ---------- tasks ---------- */
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 8px 12px;
+}
+
+.task-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 8px;
+  border-bottom: 1px solid var(--row-border);
+  font-size: 13.5px;
+}
+
+.task-list li:last-child {
+  border-bottom: none;
+}
+
+.task-subject {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ---------- backup ---------- */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 20px;
+  margin: 0;
+}
+
+.facts dt {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.facts dd {
+  margin: 2px 0 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.facts dd small {
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.backup-error {
+  margin-bottom: 12px;
+  color: var(--danger);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.empty-state.small {
+  padding: 18px 8px;
+}
+
+@media (max-width: 992px) {
+  .insight-grid.two,
+  .insight-grid.wide-first,
+  .aging-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

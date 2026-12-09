@@ -1,0 +1,340 @@
+<section class="insights">
+  <div class="insights-header">
+    <div>
+      <h2 class="insights-title">مؤشرات الأداء</h2>
+      <p class="page-subtitle" *ngIf="stats">
+        السنة المالية {{ stats.financialYear }} · من {{ stats.from }} إلى {{ stats.to }}
+      </p>
+    </div>
+    <label class="insights-year">
+      <span>السنة المالية</span>
+      <select class="year-select" [(ngModel)]="year" (ngModelChange)="load()" [disabled]="loading">
+        <option *ngFor="let y of years" [ngValue]="y">{{ y }}</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="card-panel insights-message" *ngIf="failed">
+    تعذر تحميل الإحصائيات.
+    <button type="button" class="btn btn-sm btn-ghost" (click)="load()">إعادة المحاولة</button>
+  </div>
+  <div class="insights-loading" *ngIf="loading && !stats">جارٍ تحميل الإحصائيات…</div>
+
+  <ng-container *ngIf="stats as s">
+    <div [class.is-loading]="loading">
+
+      <!-- ===================== Correspondence ===================== -->
+      <ng-container *ngIf="s.correspondence as c">
+        <h3 class="insights-section">المراسلات</h3>
+
+        <div class="metric-grid">
+          <div class="metric" *ngIf="c.expectingResponse !== null">
+            <span class="metric-label">نسبة الرد على الخطابات</span>
+            <span class="metric-value">{{ c.responseRatePct !== null ? c.responseRatePct + '%' : '—' }}</span>
+            <span class="metric-sub">
+              تم الرد على {{ c.responded }} من {{ c.expectingResponse }} خطاب ينتظر رداً
+            </span>
+            <span class="health" *ngIf="responseHealth(c.responseRatePct) as h" [ngClass]="'health-' + h.tone">
+              <ng-container *ngTemplateOutlet="healthIcon; context: {$implicit: h.tone}"></ng-container>{{ h.label }}
+            </span>
+          </div>
+
+          <div class="metric" *ngIf="c.expectingResponse !== null">
+            <span class="metric-label">متوسط زمن الرد</span>
+            <span class="metric-value">
+              {{ c.avgResponseDays !== null ? c.avgResponseDays : '—' }}
+              <small *ngIf="c.avgResponseDays !== null">يوم</small>
+            </span>
+            <span class="metric-sub">من تاريخ الوارد حتى تاريخ الصادر المرتبط به</span>
+          </div>
+
+          <a class="metric metric-link" routerLink="/important-letter" *ngIf="c.dueThisWeek !== null">
+            <span class="metric-label">تستحق الرد خلال 7 أيام</span>
+            <span class="metric-value">{{ c.dueThisWeek }}</span>
+            <span class="metric-sub">خطابات لم يرد عليها بعد</span>
+          </a>
+
+          <a class="metric metric-link" routerLink="/today-imports" *ngIf="c.notDelivered !== null">
+            <span class="metric-label">وارد لم يسلم</span>
+            <span class="metric-value">{{ c.notDelivered }}</span>
+            <span class="metric-sub">{{ c.oldestNotDelivered ? 'أقدمها بتاريخ ' + c.oldestNotDelivered : 'لا يوجد' }}</span>
+          </a>
+
+          <div class="metric" *ngIf="c.remindersSent !== null">
+            <span class="metric-label">خطابات التعجيل المرسلة</span>
+            <span class="metric-value">{{ c.remindersSent }}</span>
+            <span class="metric-sub">صادر أعيد إرساله للتعجيل</span>
+          </div>
+        </div>
+
+        <div class="card-panel aging" *ngIf="c.overdue1to7 !== null">
+          <div class="panel-header">
+            <div class="panel-title">
+              <a routerLink="/file-had-gone">خطابات تجاوزت موعد الرد</a>
+              <span class="pill" [class.pill-danger]="overdueTotal > 0">{{ overdueTotal }}</span>
+            </div>
+            <span class="legend-note">حسب عدد أيام التأخير</span>
+          </div>
+          <div class="aging-grid">
+            <a class="aging-cell health-warning" routerLink="/file-had-gone">
+              <span class="aging-range"><ng-container *ngTemplateOutlet="healthIcon; context: {$implicit: 'warning'}"></ng-container>من 1 إلى 7 أيام</span>
+              <strong>{{ c.overdue1to7 }}</strong>
+            </a>
+            <a class="aging-cell health-serious" routerLink="/file-had-gone">
+              <span class="aging-range"><ng-container *ngTemplateOutlet="healthIcon; context: {$implicit: 'critical'}"></ng-container>من 8 إلى 30 يوماً</span>
+              <strong>{{ c.overdue8to30 }}</strong>
+            </a>
+            <a class="aging-cell health-critical" routerLink="/file-had-gone">
+              <span class="aging-range"><ng-container *ngTemplateOutlet="healthIcon; context: {$implicit: 'critical'}"></ng-container>أكثر من 30 يوماً</span>
+              <strong>{{ c.overdueOver30 }}</strong>
+            </a>
+          </div>
+        </div>
+
+        <section class="card-panel chart-panel" *ngIf="letterSeries.length">
+          <div class="panel-header">
+            <div class="panel-title">الخطابات شهرياً</div>
+          </div>
+          <div class="panel-body">
+            <app-column-chart [months]="letterMonths" [series]="letterSeries" caption="الخطابات شهرياً"></app-column-chart>
+          </div>
+        </section>
+
+        <div class="insight-grid">
+          <section class="card-panel" *ngIf="c.topSenders">
+            <div class="panel-header"><div class="panel-title">أكثر الجهات إرسالاً للوارد</div></div>
+            <div class="panel-body"><app-bar-list [items]="c.topSenders"></app-bar-list></div>
+          </section>
+          <section class="card-panel" *ngIf="c.topReceivers">
+            <div class="panel-header"><div class="panel-title">أكثر الجهات استقبالاً للصادر</div></div>
+            <div class="panel-body"><app-bar-list [items]="c.topReceivers"></app-bar-list></div>
+          </section>
+          <section class="card-panel" *ngIf="c.mostReminded">
+            <div class="panel-header"><div class="panel-title">أكثر الجهات التي تم تعجيلها</div></div>
+            <div class="panel-body">
+              <app-bar-list [items]="c.mostReminded" emptyText="لم ترسل خطابات تعجيل هذه السنة"></app-bar-list>
+            </div>
+          </section>
+        </div>
+      </ng-container>
+
+      <!-- ===================== Filing & scans ===================== -->
+      <ng-container *ngIf="s.filing || s.busiestArchiveFiles">
+        <h3 class="insights-section">الحفظ والأرشفة</h3>
+        <div class="insight-grid two">
+          <section class="card-panel" *ngIf="s.filing as filing">
+            <div class="panel-header">
+              <div class="panel-title">اكتمال الأرشفة</div>
+              <span class="legend-note">سجلات هذه السنة</span>
+            </div>
+            <div class="panel-table-wrap">
+              <table class="data-table">
+                <thead>
+                <tr>
+                  <th>القسم</th>
+                  <th>إجمالي السجلات</th>
+                  <th>لم تحفظ في ملف</th>
+                  <th>بدون صور ممسوحة</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr *ngFor="let f of filing">
+                  <td>{{ f.label }}</td>
+                  <td class="num">{{ f.total }}</td>
+                  <td class="num">
+                    <ng-container *ngIf="f.notFiled !== null; else na">
+                      {{ f.notFiled }}
+                      <span class="share" *ngIf="f.total">({{ (f.notFiled * 100 / f.total) | number:'1.0-0' }}%)</span>
+                    </ng-container>
+                  </td>
+                  <td class="num">
+                    <span [class.text-danger-soft]="f.withoutScans > 0">{{ f.withoutScans }}</span>
+                    <span class="share" *ngIf="f.total">({{ (f.withoutScans * 100 / f.total) | number:'1.0-0' }}%)</span>
+                  </td>
+                </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card-panel" *ngIf="s.busiestArchiveFiles as files">
+            <div class="panel-header">
+              <div class="panel-title"><a routerLink="/all-files">أكثر ملفات الحفظ استخداماً</a></div>
+            </div>
+            <div class="panel-body"><app-bar-list [items]="files"></app-bar-list></div>
+          </section>
+        </div>
+      </ng-container>
+
+      <!-- ===================== Investigations ===================== -->
+      <ng-container *ngIf="s.investigations as v">
+        <h3 class="insights-section">التحقيقات</h3>
+        <div class="metric-grid">
+          <a class="metric metric-link" routerLink="/investigation">
+            <span class="metric-label">إجمالي التحقيقات</span>
+            <span class="metric-value">{{ v.total }}</span>
+          </a>
+          <a class="metric metric-link" routerLink="/investigation">
+            <span class="metric-label">تحقيقات لم تسجل نتيجتها</span>
+            <span class="metric-value">{{ v.open }}</span>
+          </a>
+        </div>
+        <div class="insight-grid">
+          <section class="card-panel">
+            <div class="panel-header"><div class="panel-title">حسب نوع المخالفة</div></div>
+            <div class="panel-body"><app-bar-list [items]="v.byKind"></app-bar-list></div>
+          </section>
+          <section class="card-panel">
+            <div class="panel-header"><div class="panel-title">حسب القسم</div></div>
+            <div class="panel-body"><app-bar-list [items]="v.byDepartment"></app-bar-list></div>
+          </section>
+          <section class="card-panel">
+            <div class="panel-header"><div class="panel-title">حسب العام والفصل الدراسي</div></div>
+            <div class="panel-body"><app-bar-list [items]="v.byTerm"></app-bar-list></div>
+          </section>
+          <section class="card-panel">
+            <div class="panel-header"><div class="panel-title">نتائج التحقيق</div></div>
+            <div class="panel-body"><app-bar-list [items]="v.results"></app-bar-list></div>
+          </section>
+        </div>
+      </ng-container>
+
+      <!-- ===================== Dean decisions & specials ===================== -->
+      <ng-container *ngIf="s.deanDecisionsPerMonth || s.specialsByType">
+        <h3 class="insights-section">القرارات والملفات الخاصة</h3>
+        <div class="insight-grid two wide-first">
+          <section class="card-panel" *ngIf="deanSeries.length">
+            <div class="panel-header">
+              <div class="panel-title"><a routerLink="/dean-decisions">قرارات العميد شهرياً</a></div>
+            </div>
+            <div class="panel-body">
+              <app-column-chart [months]="deanMonths" [series]="deanSeries" caption="إجمالي القرارات"></app-column-chart>
+            </div>
+          </section>
+          <section class="card-panel" *ngIf="s.specialsByType as types">
+            <div class="panel-header">
+              <div class="panel-title"><a routerLink="/special-file">الملفات الخاصة حسب النوع</a></div>
+            </div>
+            <div class="panel-body"><app-bar-list [items]="types"></app-bar-list></div>
+          </section>
+        </div>
+      </ng-container>
+
+      <!-- ===================== Tasks ===================== -->
+      <ng-container *ngIf="s.tasks as t">
+        <h3 class="insights-section">المهام</h3>
+        <div class="insight-grid two">
+          <section class="card-panel">
+            <div class="panel-header">
+              <div class="panel-title">
+                <a routerLink="/tasks">مهام الأيام السبعة القادمة</a>
+                <span class="pill pill-primary">{{ t.nextSevenDays }}</span>
+              </div>
+            </div>
+            <ul class="task-list" *ngIf="t.upcoming.length; else noUpcoming">
+              <li *ngFor="let task of t.upcoming">
+                <span class="task-subject">{{ task.subject }}</span>
+                <span class="pill">{{ task.date }}</span>
+              </li>
+            </ul>
+            <ng-template #noUpcoming><div class="empty-state small">لا توجد مهام قادمة</div></ng-template>
+          </section>
+          <section class="card-panel">
+            <div class="panel-header">
+              <div class="panel-title">
+                <a routerLink="/tasks">مهام فات موعدها</a>
+                <span class="pill" [class.pill-danger]="t.overdue > 0">{{ t.overdue }}</span>
+              </div>
+            </div>
+            <ul class="task-list" *ngIf="t.late.length; else noLate">
+              <li *ngFor="let task of t.late">
+                <span class="task-subject">{{ task.subject }}</span>
+                <span class="pill pill-danger">{{ task.date }}</span>
+              </li>
+            </ul>
+            <ng-template #noLate><div class="empty-state small">لا توجد مهام متأخرة</div></ng-template>
+          </section>
+        </div>
+      </ng-container>
+
+      <!-- ===================== Admin ===================== -->
+      <ng-container *ngIf="s.userEntries || s.backup">
+        <h3 class="insights-section">الإدارة</h3>
+        <div class="insight-grid two">
+          <section class="card-panel" *ngIf="s.userEntries as users">
+            <div class="panel-header">
+              <div class="panel-title"><a routerLink="/user-activity">إدخالات المستخدمين</a></div>
+              <span class="legend-note">وارد · صادر · خاص · قرارات</span>
+            </div>
+            <div class="panel-table-wrap">
+              <table class="data-table" *ngIf="users.length; else noUsers">
+                <thead>
+                <tr>
+                  <th>المستخدم</th>
+                  <th>هذا الشهر</th>
+                  <th>هذه السنة</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr *ngFor="let u of users">
+                  <td>{{ u.username }}</td>
+                  <td class="num">{{ u.thisMonth }}</td>
+                  <td class="num">{{ u.thisYear }}</td>
+                </tr>
+                </tbody>
+              </table>
+              <ng-template #noUsers><div class="empty-state small">لا توجد إدخالات هذه السنة</div></ng-template>
+            </div>
+          </section>
+
+          <section class="card-panel" *ngIf="s.backup as b">
+            <div class="panel-header">
+              <div class="panel-title"><a routerLink="/backups">النسخ الاحتياطي</a></div>
+              <span class="health" *ngIf="backupHealth(b) as h" [ngClass]="'health-' + h.tone">
+                <ng-container *ngTemplateOutlet="healthIcon; context: {$implicit: h.tone}"></ng-container>{{ h.label }}
+              </span>
+            </div>
+            <div class="panel-body">
+              <div class="backup-error" *ngIf="b.error">{{ b.error }}</div>
+              <dl class="facts">
+                <div>
+                  <dt>آخر نسخة</dt>
+                  <dd>
+                    {{ b.lastAt ? (b.lastAt | date:'yyyy-MM-dd HH:mm') : 'لا توجد' }}
+                    <small *ngIf="b.daysSinceLast !== null">
+                      ({{ b.daysSinceLast === 0 ? 'اليوم' : 'منذ ' + b.daysSinceLast + ' يوم' }})
+                    </small>
+                  </dd>
+                </div>
+                <div>
+                  <dt>عدد النسخ</dt>
+                  <dd>{{ b.count }} <small>({{ size(b.totalBytes) }})</small></dd>
+                </div>
+                <div>
+                  <dt>الجدولة التلقائية</dt>
+                  <dd>{{ b.scheduleEnabled ? 'مفعلة' : 'غير مفعلة' }}</dd>
+                </div>
+                <div *ngIf="b.nextRun">
+                  <dt>النسخة القادمة</dt>
+                  <dd>{{ b.nextRun | date:'yyyy-MM-dd HH:mm' }}</dd>
+                </div>
+              </dl>
+            </div>
+          </section>
+        </div>
+      </ng-container>
+    </div>
+  </ng-container>
+</section>
+
+<ng-template #na><span class="muted">—</span></ng-template>
+
+<!-- Status always carries an icon and a word, never colour alone -->
+<ng-template #healthIcon let-tone>
+  <svg *ngIf="tone === 'good'" class="health-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+  <svg *ngIf="tone === 'warning'" class="health-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5v.01"/></svg>
+  <svg *ngIf="tone !== 'good' && tone !== 'warning'" class="health-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+       stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4"/><path d="M12 17v.01"/></svg>
+</ng-template>

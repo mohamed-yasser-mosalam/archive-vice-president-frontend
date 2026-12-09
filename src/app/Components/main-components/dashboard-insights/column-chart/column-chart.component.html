@@ -1,0 +1,53 @@
+<div class="cc">
+  <div class="cc-toolbar">
+    <div class="cc-legend" *ngIf="series.length > 1">
+      <span class="cc-legend-item" *ngFor="let s of series" [ngClass]="s.colorClass">
+        <span class="cc-swatch"></span>{{ s.label }} <strong>{{ total(s) }}</strong>
+      </span>
+    </div>
+    <span class="cc-caption" *ngIf="series.length === 1">{{ caption }} <strong>{{ total(series[0]) }}</strong></span>
+    <button type="button" class="btn btn-sm btn-ghost cc-toggle" (click)="showTable = !showTable">
+      {{ showTable ? 'عرض كرسم' : 'عرض كجدول' }}
+    </button>
+  </div>
+
+  <div class="cc-plot" *ngIf="!showTable" role="img" [attr.aria-label]="caption">
+    <div class="cc-grid">
+      <span class="cc-gridline" data-v="top"><em>{{ top }}</em></span>
+      <span class="cc-gridline mid"><em>{{ top / 2 }}</em></span>
+      <span class="cc-baseline"><em>0</em></span>
+    </div>
+    <div class="cc-cols">
+      <div class="cc-col" *ngFor="let m of months; let i = index"
+           (mouseenter)="hovered = i" (mouseleave)="hovered = null"
+           [class.active]="hovered === i">
+        <div class="cc-bars">
+          <span class="cc-bar" *ngFor="let s of series" [ngClass]="s.colorClass"
+                [style.height.%]="height(s.values[i])"></span>
+        </div>
+        <span class="cc-x">{{ monthName(m) }}</span>
+        <div class="cc-tip" *ngIf="hovered === i">
+          <div class="cc-tip-title">{{ monthName(m) }} {{ m.substring(0, 4) }}</div>
+          <div class="cc-tip-row" *ngFor="let s of series" [ngClass]="s.colorClass">
+            <span class="cc-swatch"></span><span>{{ s.label }}</span><strong>{{ s.values[i] }}</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <table class="data-table cc-table" *ngIf="showTable">
+    <thead>
+    <tr>
+      <th>الشهر</th>
+      <th *ngFor="let s of series">{{ s.label }}</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let m of months; let i = index">
+      <td>{{ monthName(m) }} {{ m.substring(0, 4) }}</td>
+      <td class="num" *ngFor="let s of series">{{ s.values[i] }}</td>
+    </tr>
+    </tbody>
+  </table>
+</div>

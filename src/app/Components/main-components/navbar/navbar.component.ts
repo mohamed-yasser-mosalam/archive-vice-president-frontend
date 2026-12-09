@@ -6,6 +6,7 @@ import {AuthenticationServiceService} from "../../../Services/Security/authentic
 import {UserService} from "../../../Services/user/user.service";
 import baseUrl from "../../../url";
 import {TaskService} from "../../../Services/Task/task.service";
+import {DarkModeService} from "../../../Services/dark_mode/dark-mode.service";
 
 
 @Component({
@@ -28,7 +29,8 @@ export class NavbarComponent implements OnInit {
   constructor(
     private auth: AuthenticationServiceService,
     private overlay: OverlayContainer,
-    private taskService: TaskService
+    private taskService: TaskService,
+    public theme: DarkModeService
   ) {
   }
 

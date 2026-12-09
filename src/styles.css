@@ -21,6 +21,15 @@
   --text: #0f172a;
   --text-secondary: #475569;
   --text-muted: #8391a7;
+  --border-hover: #aab6c8;
+  --row-border: #eef1f6;
+  --row-hover: #f5f8ff;
+  --row-alert: #fffafa;
+  --track: #edf1f7;
+  --danger-border: #f3c7c7;
+  --scrollbar-thumb: #c9d2df;
+  --scrollbar-thumb-hover: #aab5c6;
+  --topbar-bg: rgba(255, 255, 255, .92);
 
   /* Status */
   --success: #15803d;
@@ -75,6 +84,146 @@
   --bs-border-color: var(--border);
   --bs-link-color: var(--primary-600);
   --bs-link-color-rgb: 29, 78, 216;
+}
+
+/* ---------------------------------------------------------------------
+   Dark theme — toggled by ThemeService via <html data-theme="dark">.
+   Only variable values change; every page picks them up automatically.
+   --------------------------------------------------------------------- */
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --primary: #93b4ff;
+  --primary-600: #6b93ff;
+  --primary-700: #93b4ff;
+  --primary-50: #2e2e31;
+  --primary-100: #3d3d42;
+
+  --page-bg: #18181a;
+  --surface: #232326;
+  --surface-muted: #2a2a2e;
+  --border: #36363b;
+  --border-strong: #45454b;
+  --border-hover: #5c5c63;
+  --text: #ececee;
+  --text-secondary: #b4b4ba;
+  --text-muted: #8a8a92;
+
+  --row-border: #303034;
+  --row-hover: #2d2d31;
+  --row-alert: #2a1518;
+  --track: #38383d;
+  --danger-border: #6b2a2f;
+  --scrollbar-thumb: #3f3f45;
+  --scrollbar-thumb-hover: #56565e;
+  --topbar-bg: rgba(35, 35, 38, .92);
+
+  --success: #4ade80;
+  --success-50: #0f2a1c;
+  --danger: #f87171;
+  --danger-50: #2c1517;
+  --warning: #fbbf24;
+  --warning-50: #2b2110;
+  --info: #38bdf8;
+  --info-50: #0c2333;
+  --violet: #a78bfa;
+  --violet-50: #1f1838;
+
+  --sidebar-bg: #1c1c1f;
+  --sidebar-bg-2: #232326;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .4);
+  --shadow: 0 1px 3px rgba(0, 0, 0, .45), 0 1px 2px rgba(0, 0, 0, .3);
+  --shadow-md: 0 6px 16px rgba(0, 0, 0, .5);
+  --focus-ring: 0 0 0 3px rgba(107, 147, 255, .3);
+
+  --bs-primary-rgb: 107, 147, 255;
+  --bs-link-color-rgb: 107, 147, 255;
+  --bs-secondary-color: var(--text-secondary);
+  --bs-tertiary-bg: var(--surface-muted);
+}
+
+/* Solid buttons keep white text on the lighter dark-mode accent */
+html[data-theme="dark"] .btn-primary,
+html[data-theme="dark"] .pagination .page-item.active .page-link {
+  background: #3b6cf0 !important;
+  border-color: #3b6cf0 !important;
+}
+html[data-theme="dark"] .btn-success {
+  background: #15803d;
+  border-color: #15803d;
+}
+
+/* Dashboard tone chips: dark tinted backgrounds */
+html[data-theme="dark"] [class*="tone-"] {
+  --tone-bg: color-mix(in srgb, var(--tone) 16%, var(--surface));
+}
+html[data-theme="dark"] .tone-slate { --tone: #94a3b8; }
+
+/* Bootstrap / Material / third-party surfaces that hard-code white */
+html[data-theme="dark"] .form-control,
+html[data-theme="dark"] .form-select,
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+  background-color: var(--surface);
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+html[data-theme="dark"] .form-control::placeholder,
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: var(--text-muted);
+}
+html[data-theme="dark"] .form-control:disabled,
+html[data-theme="dark"] .form-control[readonly] {
+  background-color: var(--surface-muted);
+}
+html[data-theme="dark"] .modal-content,
+html[data-theme="dark"] .dropdown-menu,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .list-group-item,
+html[data-theme="dark"] .page-link,
+html[data-theme="dark"] .mat-mdc-dialog-surface,
+html[data-theme="dark"] .mat-mdc-menu-panel,
+html[data-theme="dark"] .mat-mdc-select-panel,
+html[data-theme="dark"] .swal2-popup,
+html[data-theme="dark"] .confirm-box-container {
+  background-color: var(--surface) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+html[data-theme="dark"] .table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--text);
+  --bs-table-striped-bg: var(--surface-muted);
+  --bs-table-striped-color: var(--text);
+  --bs-table-hover-bg: var(--row-hover);
+  --bs-table-hover-color: var(--text);
+  --bs-table-border-color: var(--row-border);
+}
+html[data-theme="dark"] .swal2-popup {
+  border: 1px solid var(--border-strong) !important;
+  box-shadow: var(--shadow-md);
+}
+html[data-theme="dark"] .swal2-container.swal2-backdrop-show {
+  background: rgba(0, 0, 0, .65) !important;
+}
+html[data-theme="dark"] .swal2-title,
+html[data-theme="dark"] .swal2-html-container {
+  color: var(--text) !important;
+}
+
+html[data-theme="dark"] .corner-logo {
+  background: #e5eaf3;
+}
+
+/* Smooth color change when the theme switches */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition: background-color .25s ease, border-color .25s ease, color .25s ease !important;
 }
 
 /* ---------------------------------------------------------------------
@@ -135,14 +284,14 @@ p {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #c9d2df;
+  background: var(--scrollbar-thumb);
   border-radius: 10px;
   border: 2px solid transparent;
   background-clip: padding-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #aab5c6;
+  background: var(--scrollbar-thumb-hover);
   background-clip: padding-box;
 }
 
@@ -314,7 +463,7 @@ p {
 
 .btn:hover {
   background: var(--surface-muted);
-  border-color: #b9c4d4;
+  border-color: var(--border-hover);
   color: var(--text);
 }
 
@@ -374,7 +523,7 @@ p {
 
 .btn-danger {
   background: var(--surface);
-  border-color: #f3c7c7;
+  border-color: var(--danger-border);
   color: var(--danger);
 }
 
@@ -554,7 +703,7 @@ textarea.form-control,
 .input-data textarea:hover,
 .form-control:hover,
 .form-card select:hover {
-  border-color: #aab6c8 !important;
+  border-color: var(--border-hover) !important;
 }
 
 .input-data input:focus,
@@ -896,7 +1045,7 @@ input[type=file]::file-selector-button:hover {
   text-align: right;
   vertical-align: middle;
   border: 0;
-  border-bottom: 1px solid #eef1f6;
+  border-bottom: 1px solid var(--row-border);
   background: transparent;
 }
 
@@ -908,7 +1057,7 @@ input[type=file]::file-selector-button:hover {
 
 .data-table tbody tr:hover,
 .app-content table tbody tr:hover {
-  background: #f5f8ff !important;
+  background: var(--row-hover) !important;
 }
 
 .data-table tbody tr:last-child td {
@@ -919,7 +1068,7 @@ input[type=file]::file-selector-button:hover {
 .data-table.grouped th,
 .data-table.grouped td {
   text-align: center;
-  border-left: 1px solid #eef1f6;
+  border-left: 1px solid var(--row-border);
 }
 
 .data-table.grouped th:last-child,
@@ -1334,7 +1483,7 @@ app-search input[type=search] {
 .bar {
   height: 8px;
   border-radius: 999px;
-  background: #edf1f7;
+  background: var(--track);
   overflow: hidden;
 }
 
@@ -1371,7 +1520,7 @@ app-search input[type=search] {
 }
 
 .data-table tr.row-alert {
-  background: #fffafa !important;
+  background: var(--row-alert) !important;
 }
 
 .data-table .col-actions {
@@ -1471,7 +1620,7 @@ app-search input[type=search] {
 }
 
 .choice:hover {
-  border-color: #aab6c8;
+  border-color: var(--border-hover);
 }
 
 .input-data .choice input,
@@ -1604,7 +1753,7 @@ app-search input[type=search] {
 .form-card a:has(> svg.bi-dash-circle) { color: var(--danger); }
 
 .form-card a:has(> svg.bi-plus-circle):hover { background: var(--primary-50); border-color: var(--primary-100); }
-.form-card a:has(> svg.bi-dash-circle):hover { background: var(--danger-50); border-color: #f3c7c7; }
+.form-card a:has(> svg.bi-dash-circle):hover { background: var(--danger-50); border-color: var(--danger-border); }
 
 /* Profile pages (user info, password) */
 .profile-layout {
@@ -1662,7 +1811,7 @@ button.row-action {
 
 .row-action-danger:hover {
   color: var(--danger) !important;
-  border-color: #f3c7c7;
+  border-color: var(--danger-border);
   background: var(--danger-50);
 }
 
@@ -1683,7 +1832,7 @@ button.row-action {
 }
 
 .btn.btn-soft:hover {
-  background: color-mix(in srgb, var(--tone) 12%, white);
+  background: color-mix(in srgb, var(--tone) 12%, var(--surface));
   border-color: color-mix(in srgb, var(--tone) 32%, transparent);
   color: var(--tone);
 }

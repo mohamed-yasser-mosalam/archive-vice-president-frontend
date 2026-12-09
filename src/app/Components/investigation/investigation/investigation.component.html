@@ -31,8 +31,8 @@
       </tr>
       </thead>
       <tbody>
-      <tr *ngFor="let item of investigations | search:searchText">
-        <td>{{ item.id }}</td>
+      <tr *ngFor="let item of investigations | search:searchText; let i = index">
+        <td>{{ i + 1 }}</td>
         <td>{{ item.studentName }}</td>
         <td>{{ item.academicYear }} </td>
         <td>{{ item.year }} </td>

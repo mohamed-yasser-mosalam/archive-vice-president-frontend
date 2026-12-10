@@ -46,10 +46,18 @@ export class BackupManagementComponent implements OnInit {
       next: s => {
         this.applySchedule(s);
         this.busy = false;
-        this.alert.success('تم حفظ الجدولة');
+        this.alert.success(this.saved.enabled
+          ? 'تم حفظ الجدولة'
+          : 'تم حفظ الجدولة ولكنها غير مفعلة، قم بتحديد "تفعيل النسخ الاحتياطي التلقائي" لتفعيلها');
       },
       error: err => this.fail(err)
     });
+  }
+
+  onTimeChange(time: string | null): void {
+    if (time) {
+      this.form.enabled = true;
+    }
   }
 
   scheduleSummary(): string {

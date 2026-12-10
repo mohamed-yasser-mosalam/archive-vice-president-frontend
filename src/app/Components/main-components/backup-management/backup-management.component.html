@@ -20,7 +20,7 @@
         <option [ngValue]="null">يومياً</option>
         <option *ngFor="let d of days" [ngValue]="d.value">{{ d.label }}</option>
       </select>
-      <input type="time" class="form-control" name="time" aria-label="الوقت" [(ngModel)]="form.time">
+      <input type="time" class="form-control" name="time" aria-label="الوقت" [(ngModel)]="form.time" (ngModelChange)="onTimeChange($event)">
       <button type="button" class="btn btn-primary" [disabled]="busy" (click)="saveSchedule()">حفظ الجدولة</button>
     </div>
     <div class="schedule-summary">{{ scheduleSummary() }}</div>

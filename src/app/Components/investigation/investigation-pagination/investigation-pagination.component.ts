@@ -65,7 +65,7 @@ export class InvestigationPaginationComponent implements OnInit {
       this.id = investigation.id;
       this.pathOfDeleteImage = investigation.paths || [];
       this.showForm.patchValue({
-        id: investigation.id,
+        id: String(this.page),
         studentName: investigation.studentName,
         academicYear: investigation.academicYear,
         year: investigation.year,

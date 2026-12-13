@@ -133,6 +133,7 @@ import { LastInvestigationComponent } from './Components/investigation/last-inve
 import { LastInvestigationPaginationComponent } from './Components/investigation/last-investigation-pagination/last-investigation-pagination.component';
 import { FileViewerComponent } from './Components/attachments/file-viewer/file-viewer.component';
 import { AttachmentUploadComponent } from './Components/attachments/attachment-upload/attachment-upload.component';
+import { FileMatchComponent } from './Components/search/file-match.component';
 
 /** On a page reload with a saved token, load permissions before the first screen renders. */
 export function loadPermissions(perms: PermissionService) {
@@ -235,7 +236,8 @@ export function loadPermissions(perms: PermissionService) {
     LastInvestigationComponent,
     LastInvestigationPaginationComponent,
     FileViewerComponent,
-    AttachmentUploadComponent
+    AttachmentUploadComponent,
+    FileMatchComponent
 
   ],
   imports: [

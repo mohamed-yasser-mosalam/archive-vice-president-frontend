@@ -4,7 +4,7 @@
       <h1 class="page-title">الملفات الخاصة لمكتب العميد</h1>
     </div>
     <div class="page-actions">
-      <app-search (searchTextChange)=onsearchTextEntered($event)></app-search>
+      <app-search area="SPECIAL" (searchTextChange)=onsearchTextEntered($event) (fileHitsChange)="fileHits = $event"></app-search>
     </div>
   </div>
 
@@ -24,14 +24,14 @@
       </tr>
       </thead>
       <tbody>
-      <tr *ngFor="let item of specialFile| search:searchText">
+      <tr *ngFor="let item of specialFile| search:searchText:fileHits">
         <td>{{ item.no }}</td>
         <td>{{ item.fileType }}</td>
         <td>{{ item.importNum }}</td>
         <td>{{ item.incomeDate }}</td>
         <td>{{ item.numberOfAttachments }} | <span class="count-attached">{{ item.numberOfImages }}</span></td>
         <td>{{ item.sender }}</td>
-        <td>{{ item.summary }}</td>
+        <td>{{ item.summary }}<app-file-match *ngIf="fileHits.get(item.id) as f" [file]="f" route="/special-pagination" [queryParams]="{page: item.no}"></app-file-match></td>
         <td>{{ item.typeNumber }}/{{ item.num }}</td>
         <td>
           <a [routerLink]="['/special-pagination']" [queryParams]="{page:item.no}">

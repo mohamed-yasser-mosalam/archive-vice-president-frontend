@@ -4,7 +4,7 @@
       <h1 class="page-title">الخطابات الهامة</h1>
     </div>
     <div class="page-actions">
-      <app-search (searchTextChange)=onsearchTextEntered($event)></app-search>
+      <app-search area="IMPORT" (searchTextChange)=onsearchTextEntered($event) (fileHitsChange)="fileHits = $event"></app-search>
     </div>
   </div>
 
@@ -27,14 +27,14 @@
       </tr>
       </thead>
       <tbody>
-      <tr *ngFor="let item of showAllImportant  | search:searchText">
+      <tr *ngFor="let item of showAllImportant  | search:searchText:fileHits">
         <td>{{item.no}}</td>
         <td>{{item.incomeDate}}</td>
         <td>{{ item.numberOfAttachments }} | <span class="count-attached">{{ item.numberOfImages }}</span></td>
         <td>{{item.sender}}</td>
         <td>{{item.incomingLetterNumber}}</td>
         <td>{{item.incomingLetterDate}}</td>
-        <td class="cell-wide">{{item.summary}}</td>
+        <td class="cell-wide">{{item.summary}}<app-file-match *ngIf="fileHits.get(item.id) as f" [file]="f" route="/import-pagination" [queryParams]="{page: item.no}"></app-file-match></td>
         <td class="cell-wide">{{item.recipientName}}</td>
         <td>{{item.recipientDate}}</td>
         <td>{{item.typeNumber}}/{{item.num}}</td>

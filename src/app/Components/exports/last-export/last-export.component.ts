@@ -1,4 +1,5 @@
 import {Component, OnInit} from '@angular/core';
+import {FileHits} from "../../../Services/search/global-search.service";
 import {Showallexport} from "../../../Models/showAllExports/showallexport";
 import {ExportServiceService} from "../../../Services/ExportsServices/export-service.service";
 
@@ -12,6 +13,7 @@ export class LastExportComponent implements OnInit{
   showAllExport: Showallexport[]
   x:any;
   searchText:string
+  fileHits: FileHits = new Map();
 
   onsearchTextEntered(searchValue){
     this.searchText=searchValue

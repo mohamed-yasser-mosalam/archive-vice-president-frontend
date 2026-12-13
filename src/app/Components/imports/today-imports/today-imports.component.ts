@@ -1,4 +1,5 @@
 import {Component, OnInit} from '@angular/core';
+import {FileHits} from "../../../Services/search/global-search.service";
 import {ShowTodayImports} from "../../../Models/showTodayImports/show-today-imports";
 import {TodayServiceService} from "../../../Services/TodayServices/today-service.service";
 
@@ -11,6 +12,7 @@ import {TodayServiceService} from "../../../Services/TodayServices/today-service
 export class TodayImportsComponent implements OnInit{
   showTodayImports: ShowTodayImports[]=[]
   searchText: string
+  fileHits: FileHits = new Map();
   constructor(private todayService:TodayServiceService) {
   }
   ngOnInit(): void {

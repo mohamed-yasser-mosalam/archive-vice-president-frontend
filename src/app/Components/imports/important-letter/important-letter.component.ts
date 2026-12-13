@@ -1,4 +1,5 @@
 import {Component, OnInit} from '@angular/core';
+import {FileHits} from "../../../Services/search/global-search.service";
 import {Showallimport} from "../../../Models/showAllImports/showallimport";
 import {ImportantLetterServiceService} from "../../../Services/ImportantLetter/important-letter-service.service";
 
@@ -10,6 +11,7 @@ import {ImportantLetterServiceService} from "../../../Services/ImportantLetter/i
 export class ImportantLetterComponent implements OnInit{
   showAllImportant: Showallimport[]=[]
   searchText:string
+  fileHits: FileHits = new Map();
 
   constructor(private service:ImportantLetterServiceService) {
   }

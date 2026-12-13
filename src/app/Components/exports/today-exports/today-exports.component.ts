@@ -1,4 +1,5 @@
 import {Component, OnInit} from '@angular/core';
+import {FileHits} from "../../../Services/search/global-search.service";
 import {HttpClient} from "@angular/common/http";
 import {ShowTodayExports} from "../../../Models/showTodayExports/show-today-exports";
 import {TodayServiceService} from "../../../Services/TodayServices/today-service.service";
@@ -11,6 +12,7 @@ import {TodayServiceService} from "../../../Services/TodayServices/today-service
 export class TodayExportsComponent implements OnInit{
   showTodayExport: ShowTodayExports[]=[];
   searchText: string
+  fileHits: FileHits = new Map();
 
   constructor(private todayServiceService: TodayServiceService, private http: HttpClient){
 

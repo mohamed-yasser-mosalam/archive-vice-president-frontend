@@ -1,5 +1,6 @@
 import {Component, DoCheck, ElementRef, EventEmitter, HostListener, Input, OnDestroy, Output, ViewChild} from '@angular/core';
 import {DomSanitizer, SafeResourceUrl} from '@angular/platform-browser';
+import {ActivatedRoute} from '@angular/router';
 import {firstValueFrom, Subscription} from 'rxjs';
 import {AlertService} from '../../../Services/alert/alert.service';
 import {AttachmentService} from '../../../Services/attachments/attachment.service';
@@ -64,9 +65,15 @@ export class FileViewerComponent implements DoCheck, OnDestroy {
   /** Bumped on every load so late results for a previous attachment are dropped. */
   private generation = 0;
 
+  /** Attachment named by the page's ?file= (set by search results), opened once it is in the list. */
+  private requestedPath: string | null = null;
+  private routeSub: Subscription;
+
   constructor(private attachments: AttachmentService,
               private alert: AlertService,
-              private sanitizer: DomSanitizer) {
+              private sanitizer: DomSanitizer,
+              route: ActivatedRoute) {
+    this.routeSub = route.queryParamMap.subscribe(params => this.requestedPath = params.get('file'));
   }
 
   get list(): string[] {
@@ -99,6 +106,11 @@ export class FileViewerComponent implements DoCheck, OnDestroy {
 
   /** Pages remove deleted attachments by splicing the array they passed in, so watch the contents, not the reference. */
   ngDoCheck(): void {
+    const requested = this.requestedPath ? this.list.indexOf(this.requestedPath) : -1;
+    if (requested >= 0) {
+      this.index = requested;
+      this.requestedPath = null;
+    }
     this.index = Math.min(this.index, Math.max(this.list.length - 1, 0));
     if (this.current !== this.loadedPath) {
       this.load();
@@ -106,6 +118,7 @@ export class FileViewerComponent implements DoCheck, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.routeSub.unsubscribe();
     this.clear();
     this.setExpanded(false);
   }

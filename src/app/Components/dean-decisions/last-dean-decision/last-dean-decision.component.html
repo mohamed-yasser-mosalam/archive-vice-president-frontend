@@ -4,7 +4,7 @@
       <h1 class="page-title">قرارات العميده</h1>
     </div>
     <div class="page-actions">
-      <app-search (searchTextChange)=onsearchTextEntered($event)></app-search>
+      <app-search area="DEAN_DECISION" (searchTextChange)=onsearchTextEntered($event) (fileHitsChange)="fileHits = $event"></app-search>
     </div>
   </div>
 
@@ -20,10 +20,10 @@
       </tr>
       </thead>
       <tbody>
-      <tr *ngFor="let item of deanDecision | search:searchText">
+      <tr *ngFor="let item of deanDecision | search:searchText:fileHits">
         <td>{{ item.no }}</td>
         <td>{{ item.date }}</td>
-        <td>{{ item.summary }}</td>
+        <td>{{ item.summary }}<app-file-match *ngIf="fileHits.get(item.id) as f" [file]="f" route="/last-dean-decision-pagination" [queryParams]="{page: item.id}"></app-file-match></td>
         <td>{{ item.typeNumber }}/{{ item.num }}</td>
         <td>
           <a [routerLink]="['/last-dean-decision-pagination']" [queryParams]="{page:item.id}">

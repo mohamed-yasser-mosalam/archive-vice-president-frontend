@@ -1,4 +1,5 @@
 import {Component, OnInit} from '@angular/core';
+import {FileHits} from "../../../Services/search/global-search.service";
 import {ActivatedRoute} from "@angular/router";
 import {Showallimport} from "../../../Models/showAllImports/showallimport";
 import {ImportServiceService} from "../../../Services/ImportsServices/import-service.service";
@@ -11,6 +12,7 @@ import {ImportServiceService} from "../../../Services/ImportsServices/import-ser
 export class ArchiveImportComponent implements OnInit {
   showAllImport: Showallimport[] = []
   searchText: string;
+  fileHits: FileHits = new Map();
   id = this.routes.snapshot.params['id']
 
   constructor(private importservice: ImportServiceService, private routes: ActivatedRoute) {

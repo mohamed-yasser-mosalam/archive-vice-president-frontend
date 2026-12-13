@@ -1,4 +1,5 @@
 import {Component, OnInit} from '@angular/core';
+import {FileHits} from "../../../Services/search/global-search.service";
 import {Investigation} from "../../../Models/investigation/investigation";
 import {InvestigationService} from "../../../Services/investigation/investigation.service";
 
@@ -11,6 +12,7 @@ export class InvestigationComponent implements OnInit {
 
   investigations: Investigation[] = [];
   searchText: string;
+  fileHits: FileHits = new Map();
 
   constructor(private investigationService: InvestigationService) {
   }

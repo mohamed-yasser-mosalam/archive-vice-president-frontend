@@ -4,7 +4,7 @@
       <h1 class="page-title">تحقيقات العام الحالي</h1>
     </div>
     <div class="page-actions">
-      <app-search (searchTextChange)=onsearchTextEntered($event)></app-search>
+      <app-search area="INVESTIGATION" (searchTextChange)=onsearchTextEntered($event) (fileHitsChange)="fileHits = $event"></app-search>
       <button routerLink = "/add-investigation" class="btn btn-primary"> أضافة </button>
     </div>
   </div>
@@ -31,9 +31,9 @@
       </tr>
       </thead>
       <tbody>
-      <tr *ngFor="let item of investigations | search:searchText; let i = index">
+      <tr *ngFor="let item of investigations | search:searchText:fileHits; let i = index">
         <td>{{ i + 1 }}</td>
-        <td>{{ item.studentName }}</td>
+        <td>{{ item.studentName }}<app-file-match *ngIf="fileHits.get(item.id) as f" [file]="f" route="/investigation-pagination" [queryParams]="{page: getPage(item)}"></app-file-match></td>
         <td>{{ item.academicYear }} </td>
         <td>{{ item.year }} </td>
         <td>{{ item.semester }} </td>

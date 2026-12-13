@@ -1,4 +1,5 @@
 import {Component, OnInit} from '@angular/core';
+import {FileHits} from "../../../Services/search/global-search.service";
 import {Special} from "../../../Models/Special/special";
 import {SpecialService} from "../../../Services/SpecialService/special.service";
 
@@ -10,6 +11,7 @@ import {SpecialService} from "../../../Services/SpecialService/special.service";
 export class LastSpecialComponent  implements OnInit {
   specialFile: Special[] = []
   searchText: string
+  fileHits: FileHits = new Map();
 
   constructor(private specialService: SpecialService) {
   }

@@ -11,7 +11,6 @@ import baseUrl from "../../../url";
 import {TaskService} from "../../../Services/Task/task.service";
 import {DarkModeService} from "../../../Services/dark_mode/dark-mode.service";
 
-
 /** Results of one module, in the order the server returned them. */
 interface SearchGroup {
   label: string;
@@ -112,14 +111,18 @@ export class NavbarComponent implements OnInit, OnDestroy {
       return;
     }
     this.closeSearch();
+    // The record page's file viewer opens the attachment named by ?file= instead of the first one.
+    const route = result.file
+      ? `${result.route}${result.route.includes('?') ? '&' : '?'}file=${encodeURIComponent(result.file.path)}`
+      : result.route;
     // Edit pages read their id once; moving between two records of the same page (e.g. /update-import/5 ->
     // /update-import/9) would reuse the component and keep -- and save -- the old record's form.
     // Leave the page first so the target is created fresh.
-    if (this.firstSegment(this.router.url) === this.firstSegment(result.route)) {
+    if (this.firstSegment(this.router.url) === this.firstSegment(route)) {
       this.router.navigateByUrl('/home', {skipLocationChange: true})
-        .then(() => this.router.navigateByUrl(result.route));
+        .then(() => this.router.navigateByUrl(route));
     } else {
-      this.router.navigateByUrl(result.route);
+      this.router.navigateByUrl(route);
     }
   }
 

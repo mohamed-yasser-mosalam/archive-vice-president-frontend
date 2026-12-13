@@ -4,7 +4,7 @@
       <svg class="global-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input type="search" class="global-search-input" dir="rtl"
              [(ngModel)]="searchText" (input)="onSearchInput()" (focus)="onSearchFocus()"
-             placeholder="بحث" aria-label="بحث عام في سجلات العام الحالي"
+             placeholder="بحث" aria-label="بحث عام في سجلات العام الحالي ومرفقاتها"
              autocomplete="off">
 
       <div class="global-search-panel" *ngIf="searchOpen && hasSearchTerm">
@@ -24,6 +24,7 @@
               <span class="search-text">
                 <span class="search-title" dir="auto">{{ r.title || '—' }}</span>
                 <span class="search-sub" dir="auto" *ngIf="r.subtitle">{{ r.subtitle }}</span>
+                <app-file-match *ngIf="r.file as f" [file]="f"></app-file-match>
               </span>
               <span class="search-date" *ngIf="r.date">{{ r.date }}</span>
             </button>

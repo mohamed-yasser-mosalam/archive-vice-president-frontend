@@ -4,7 +4,7 @@
       <h1 class="page-title">الخطابات الصادرة من مكتب العميد</h1>
     </div>
     <div class="page-actions">
-      <app-search (searchTextChange)=onsearchTextEntered($event)></app-search>
+      <app-search area="EXPORT" (searchTextChange)=onsearchTextEntered($event) (fileHitsChange)="fileHits = $event"></app-search>
     </div>
   </div>
 
@@ -25,12 +25,12 @@
       </tr>
       </thead>
       <tbody>
-      <tr *ngFor="let item of showAllExport | search:searchText">
+      <tr *ngFor="let item of showAllExport | search:searchText:fileHits">
         <td>{{ item.no }}</td>
         <td>{{ item.date }}</td>
         <td>{{ item.numberOfAttachments }} | <span class="count-attached">{{ item.numberOfImages }}</span></td>
         <td>{{ item.receiver }}</td>
-        <td class="cell-wide">{{ item.summary }}</td>
+        <td class="cell-wide">{{ item.summary }}<app-file-match *ngIf="fileHits.get(item.id) as f" [file]="f" route="/export-pagination" [queryParams]="{page: item.no}"></app-file-match></td>
         <td class="cell-wide">{{ item.recipientName }}</td>
         <td>{{ item.recipientDate }}</td>
         <td ><a *ngIf="item.saved!=0"

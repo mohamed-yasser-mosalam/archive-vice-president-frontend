@@ -1,4 +1,5 @@
 import {Component, OnInit} from '@angular/core';
+import {FileHits} from "../../../Services/search/global-search.service";
 import {SpecialService} from "../../../Services/SpecialService/special.service";
 import {ActivatedRoute} from "@angular/router";
 import {Special} from "../../../Models/Special/special";
@@ -11,6 +12,7 @@ import {Special} from "../../../Models/Special/special";
 export class ArchiveSpecialComponent implements OnInit{
   specialFile: Special[] = []
   searchText: string
+  fileHits: FileHits = new Map();
   id=this.routes.snapshot.params['id']
   constructor(private specialService: SpecialService,private routes:ActivatedRoute) {
   }

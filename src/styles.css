@@ -819,12 +819,6 @@ input[type=file]::file-selector-button:hover {
   padding: 16px;
 }
 
-.detail-media-title {
-  font-size: 15px;
-  font-weight: 700;
-  margin-bottom: 12px;
-}
-
 /* Expanded viewer sits above the top bar and sidebar but below SweetAlert dialogs (1060) */
 body.file-viewer-open {
   overflow: hidden;

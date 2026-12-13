@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup } from "@angular/forms";
 import { ActivatedRoute, Router } from "@angular/router";
-import baseUrl from "../../../url";
 import { InvestigationService } from "../../../Services/investigation/investigation.service";
 import { AuthenticationServiceService } from "../../../Services/Security/authentication-service.service";
 
@@ -13,13 +12,11 @@ import { AuthenticationServiceService } from "../../../Services/Security/authent
 export class InvestigationPaginationComponent implements OnInit {
   pathOfDeleteImage: any;
   id: number;
-  base = baseUrl + '/';
   page: number;
   pageLength: number;
   showInvestigation: any;
   size: number = 1;
   paths: string[] = [];
-  selectedFiles: File[] = [];
 
   showForm = new FormGroup({
     id: new FormControl(''),
@@ -61,9 +58,9 @@ export class InvestigationPaginationComponent implements OnInit {
         return;
       }
       this.showInvestigation = investigation;
-      this.paths = (investigation.paths || []).map((path: string) => this.base + path);
+      this.paths = investigation.paths || [];
       this.id = investigation.id;
-      this.pathOfDeleteImage = investigation.paths || [];
+      this.pathOfDeleteImage = this.paths;
       this.showForm.patchValue({
         id: String(this.page),
         studentName: investigation.studentName,
@@ -103,26 +100,7 @@ export class InvestigationPaginationComponent implements OnInit {
     });
   }
 
-  onFileSelected(event: any): void {
-    const files: FileList = event.target.files;
-    if (files) {
-      for (let i = 0; i < files.length; i++) {
-        const file: File | null = files.item(i);
-        if (file) {
-          this.selectedFiles.push(file);
-        }
-      }
-    }
-  }
-
-  onSubmit(): void {
-    const formData: FormData = new FormData();
-    for (let i = 0; i < this.selectedFiles.length; i++) {
-      formData.append('files', this.selectedFiles[i]);
-    }
-    this.investigationService.addImages(this.id, formData).subscribe(() => {
-      this.selectedFiles = [];
-      this.loadInvestigation();
-    });
+  onAttachmentsUploaded(): void {
+    this.loadInvestigation();
   }
 }

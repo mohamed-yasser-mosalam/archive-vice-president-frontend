@@ -3,7 +3,6 @@ import {FormControl, FormGroup} from "@angular/forms";
 import {ActivatedRoute, Router} from "@angular/router";
 import {SpecialService} from "../../../Services/SpecialService/special.service";
 import {AuthenticationServiceService} from "../../../Services/Security/authentication-service.service";
-import baseUrl from "../../../url";
 
 @Component({
   selector: 'app-special-pagination',
@@ -12,7 +11,6 @@ import baseUrl from "../../../url";
 })
 export class SpecialPaginationComponent implements OnInit {
   pathOfDeleteImage:any;
-  base=baseUrl+'/';
   x: any;
   y: any;
   id: number;
@@ -74,9 +72,7 @@ export class SpecialPaginationComponent implements OnInit {
   showSpecialFile() {
     this.specialService.getSpecialsByPagination(this.page).subscribe((getSpecial: any) => {
       this.showSpecials = getSpecial;
-      this.paths = this.showSpecials.paths.map((path: string) => {
-        return this.base + path;
-      });
+      this.paths = this.showSpecials.paths;
       this.pathOfDeleteImage=this.showSpecials.paths;
       this.summary = this.showSpecials.summary;
       this.subjects = this.showSpecials.subjects;
@@ -130,30 +126,8 @@ export class SpecialPaginationComponent implements OnInit {
     });
   }
 
-  selectedFiles: File[] = [];
-
-  onFileSelected(event: any): void {
-    const files: FileList = event.target.files;
-    if (files) {
-      for (let i = 0; i < files.length; i++) {
-        const file: File | null = files.item(i);
-        if (file) {
-          this.selectedFiles.push(file);
-        }
-      }
-    }
-  }
-
-  onSubmit(): void {
-    const formData: FormData = new FormData();
-    for (let i = 0; i < this.selectedFiles.length; i++) {
-      formData.append('files', this.selectedFiles[i]);
-    }
-    this.specialService.addImages(this.id, formData).subscribe(() => {
-    });
-    setTimeout(() => {
-      window.location.reload();
-    }, 50);
+  onAttachmentsUploaded(): void {
+    this.change(this.page);
   }
 
 }

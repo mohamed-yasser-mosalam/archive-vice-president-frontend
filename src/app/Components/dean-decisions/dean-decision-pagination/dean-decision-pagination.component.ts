@@ -4,7 +4,6 @@ import { ActivatedRoute, Router } from "@angular/router";
 import { AuthenticationServiceService } from "../../../Services/Security/authentication-service.service";
 import { HttpClient } from "@angular/common/http";
 import { FormControl, FormGroup } from "@angular/forms";
-import baseUrl from "../../../url";
 
 @Component({
   selector: 'app-dean-decision-pagination',
@@ -13,14 +12,12 @@ import baseUrl from "../../../url";
 })
 export class DeanDecisionPaginationComponent implements OnInit {
   pathOfDeleteImage: any;
-  base = baseUrl + '/';
   page = this.routes.snapshot.params['page'];
   deanDecision: any;
   no: number;
   paths: string[];
   pageLength: number;
   size: number = 1;
-  selectedFiles: File[] = [];
   id: number;
   deanDecisions = new FormGroup({
     no: new FormControl(''),
@@ -72,9 +69,7 @@ export class DeanDecisionPaginationComponent implements OnInit {
   getDeanDecisionByPage() {
     this.deanDecisionService.getDeanDecisionByPage(this.page).subscribe((deanDecision: any) => {
       this.deanDecision = deanDecision;
-      this.paths = this.deanDecision.paths.map((path: string) => {
-        return this.base + path;
-      });
+      this.paths = this.deanDecision.paths;
       this.no = this.deanDecision.no;
       this.pathOfDeleteImage = this.deanDecision.paths;
       this.id = this.deanDecision.id;
@@ -89,28 +84,9 @@ export class DeanDecisionPaginationComponent implements OnInit {
     }, 50);
   }
 
-  onFileSelected(event: any): void {
-    const files: FileList = event.target.files;
-    if (files) {
-      for (let i = 0; i < files.length; i++) {
-        const file: File | null = files.item(i);
-        if (file) {
-          this.selectedFiles.push(file);
-        }
-      }
-    }
-  }
-
-  onSubmit(): void {
-    const formData: FormData = new FormData();
-    for (let i = 0; i < this.selectedFiles.length; i++) {
-      formData.append('files', this.selectedFiles[i]);
-    }
-    this.deanDecisionService.addImages(this.id, formData).subscribe(() => {
-    });
-    setTimeout(() => {
-      window.location.reload();
-    }, 50);
+  onAttachmentsUploaded(): void {
+    this.getDeanDecisionByPage();
+    this.form();
   }
 
   getNumberOfDeanDecision() {

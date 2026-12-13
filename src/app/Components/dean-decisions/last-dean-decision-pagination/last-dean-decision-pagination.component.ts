@@ -3,7 +3,6 @@ import { FormControl, FormGroup } from "@angular/forms";
 import { DeandecisionService } from "../../../Services/DeanDecision/deandecision.service";
 import { AuthenticationServiceService } from "../../../Services/Security/authentication-service.service";
 import { ActivatedRoute, Router } from "@angular/router";
-import baseUrl from "../../../url";
 
 @Component({
   selector: 'app-last-dean-decision-pagination',
@@ -12,7 +11,6 @@ import baseUrl from "../../../url";
 })
 export class LastDeanDecisionPaginationComponent implements OnInit {
   pathOfDeleteImage: any;
-  base = baseUrl + '/';
   page = this.routes.snapshot.params['page'];
   deanDecision: any;
   no: number;
@@ -66,9 +64,7 @@ export class LastDeanDecisionPaginationComponent implements OnInit {
   getDeanDecisionById() {
     this.deanDecisionService.getDeanDecisionById(this.page).subscribe((deanDecision: any) => {
       this.deanDecision = deanDecision;
-      this.paths = this.deanDecision.paths.map((path: string) => {
-        return this.base + path;
-      });
+      this.paths = this.deanDecision.paths;
       this.no = this.deanDecision.no;
       this.pathOfDeleteImage = this.deanDecision.paths;
       this.id = this.deanDecision.id;

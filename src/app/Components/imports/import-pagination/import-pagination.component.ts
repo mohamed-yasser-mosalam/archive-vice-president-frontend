@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup } from "@angular/forms";
 import { ActivatedRoute, Router } from "@angular/router";
 import { HttpClient } from "@angular/common/http";
-import baseUrl from "../../../url";
 import { ImportServiceService } from "../../../Services/ImportsServices/import-service.service";
 import { AuthenticationServiceService } from "../../../Services/Security/authentication-service.service";
 
@@ -13,7 +12,6 @@ import { AuthenticationServiceService } from "../../../Services/Security/authent
 })
 export class ImportPaginationComponent implements OnInit {
   pathOfDeleteImage: any;
-  base = baseUrl + '/';
   id: any;
   no: number;
   page: number;
@@ -87,9 +85,7 @@ export class ImportPaginationComponent implements OnInit {
   showImportFile() {
     this.importService.getImportPagination(this.page).subscribe((getImport: any) => {
       this.showImports = getImport;
-      this.paths = this.showImports.paths.map((path: string) => {
-        return this.base + path;
-      });
+      this.paths = this.showImports.paths;
       this.pathOfDeleteImage = this.showImports.paths;
       this.id = this.showImports.id;
       this.isHasResponse = this.showImports.hasResponse;
@@ -120,30 +116,8 @@ export class ImportPaginationComponent implements OnInit {
     });
   }
 
-  selectedFiles: File[] = [];
-
-  onFileSelected(event: any): void {
-    const files: FileList = event.target.files;
-    if (files) {
-      for (let i = 0; i < files.length; i++) {
-        const file: File | null = files.item(i);
-        if (file) {
-          this.selectedFiles.push(file);
-        }
-      }
-    }
-  }
-
-  onSubmit(): void {
-    const formData: FormData = new FormData();
-    for (let i = 0; i < this.selectedFiles.length; i++) {
-      formData.append('files', this.selectedFiles[i]);
-    }
-
-    this.importService.addImages(this.id, formData).subscribe(() => {
-      setTimeout(() => {
-        window.location.reload();
-      }, 50);
-    });
+  onAttachmentsUploaded(): void {
+    this.showImportFile();
+    this.form();
   }
 }

@@ -48,11 +48,7 @@ export class InvestigationService {
     return this.http.put<Investigation>(`${this.url}/investigation/${id}`, investigation);
   }
 
-  addImages(id: number, formData: FormData) {
-    return this.http.post<any>(`${this.url}/image/multipleFiles?id=${id}&pathType=investigations`, formData);
-  }
-
   deleteImage(paths: string[], index: number) {
-    return this.http.delete(`${this.url}/image/image?imagePath=${paths[index]}`);
+    return this.http.delete(`${this.url}/image/image?imagePath=${encodeURIComponent(paths[index])}`);
   }
 }

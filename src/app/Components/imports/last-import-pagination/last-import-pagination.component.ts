@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup } from "@angular/forms";
 import { ActivatedRoute, Router } from "@angular/router";
 import { HttpClient } from "@angular/common/http";
-import baseUrl from "../../../url";
 import { ImportServiceService } from "../../../Services/ImportsServices/import-service.service";
 import { AuthenticationServiceService } from "../../../Services/Security/authentication-service.service";
 
@@ -13,7 +12,6 @@ import { AuthenticationServiceService } from "../../../Services/Security/authent
 })
 export class LastImportPaginationComponent implements OnInit {
   pathOfDeleteImage: any;
-  base = baseUrl + '/';
   id = this.routes.snapshot.params['page'];
   no: number;
   page = this.routes.snapshot.params['page'];
@@ -88,9 +86,7 @@ export class LastImportPaginationComponent implements OnInit {
   showImportFile() {
     this.importService.getImportById(this.page).subscribe((getImport: any) => {
       this.showImports = getImport;
-      this.paths = this.showImports.paths.map((path: string) => {
-        return this.base + path;
-      });
+      this.paths = this.showImports.paths;
       this.pathOfDeleteImage = this.showImports.paths;
       this.id = this.showImports.id;
       this.isHasResponse = this.showImports.hasResponse;

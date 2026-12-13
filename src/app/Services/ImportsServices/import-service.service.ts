@@ -63,9 +63,6 @@ export class ImportServiceService {
   }
 
   deleteImage(paths:string[],index:number){
-    return  this.http.delete(`${this.base}/image/image?imagePath=${paths[index]}`);
-  }
-  addImages(id: number, formData: any) {
-    return this.http.post<any>(`${this.base}/image/multipleFiles?id=${id}&pathType=imports`, formData)
+    return  this.http.delete(`${this.base}/image/image?imagePath=${encodeURIComponent(paths[index])}`);
   }
 }

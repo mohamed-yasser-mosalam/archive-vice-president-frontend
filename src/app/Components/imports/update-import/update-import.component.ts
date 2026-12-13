@@ -3,7 +3,6 @@ import {FormControl, FormGroup} from "@angular/forms";
 import {ActivatedRoute, Router} from "@angular/router";
 import {ImportServiceService} from "../../../Services/ImportsServices/import-service.service";
 import {AuthenticationServiceService} from "../../../Services/Security/authentication-service.service";
-import baseUrl from "../../../url";
 
 @Component({
   selector: 'app-update-import',
@@ -12,7 +11,6 @@ import baseUrl from "../../../url";
 })
 export class UpdateImportComponent implements OnInit {
   pathOfDeleteImage:any
-  base=baseUrl+'/'
   showImports: any;
   paths: any[];
   no:any
@@ -75,9 +73,7 @@ export class UpdateImportComponent implements OnInit {
   showImportFile() {
     this.importService.getImportById(this.routes.snapshot.params['id']).subscribe((getImport: any) => {
       this.showImports = getImport;
-      this.paths = this.showImports.paths.map((path: string) => {
-        return this.base + path;
-      });
+      this.paths = this.showImports.paths;
       this.pathOfDeleteImage = this.showImports.paths;
       this.no=this.showImports.no
     })

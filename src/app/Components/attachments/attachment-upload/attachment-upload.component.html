@@ -1,0 +1,22 @@
+<div class="upload-box">
+  <input #picker type="file" multiple [accept]="accept" (change)="onSelect(picker)"/>
+  <span class="upload-hint">الصور، PDF، Word، Excel — بحد أقصى {{ maxSizeMb }} ميجابايت للملف</span>
+  <button class="btn btn-outline-secondary" type="button" (click)="upload()" [disabled]="!files.length || uploading">
+    <span *ngIf="uploading" class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+    حفظ المرفقات
+    <span *ngIf="files.length">({{ files.length }})</span>
+  </button>
+</div>
+
+<ul class="upload-list" *ngIf="files.length">
+  <li *ngFor="let file of files; let i = index">
+    <span class="file-kind" [attr.data-kind]="kind(file)">{{ badges[kind(file)] }}</span>
+    <span class="upload-name" [title]="file.name">{{ file.name }}</span>
+    <span class="upload-size">{{ formatSize(file.size) }}</span>
+    <button type="button" class="btn-close" aria-label="إزالة" title="إزالة" (click)="remove(i)" [disabled]="uploading"></button>
+  </li>
+</ul>
+
+<ul class="upload-errors" *ngIf="errors.length" role="alert">
+  <li *ngFor="let error of errors">{{ error }}</li>
+</ul>

@@ -3,7 +3,6 @@ import {FormControl, FormGroup} from "@angular/forms";
 import {ExportServiceService} from "../../../Services/ExportsServices/export-service.service";
 import {ActivatedRoute, Router} from "@angular/router";
 import {AuthenticationServiceService} from "../../../Services/Security/authentication-service.service";
-import baseUrl from "../../../url";
 
 
 @Component({
@@ -13,7 +12,6 @@ import baseUrl from "../../../url";
 })
 export class LastExportPaginationComponent implements OnInit {
   pathOfDeleteImage: any;
-  base = baseUrl + '/';
   id = this.routes.snapshot.params['page'];
   no: number;
   page = this.routes.snapshot.params['page'];
@@ -86,9 +84,7 @@ export class LastExportPaginationComponent implements OnInit {
     void {
     this.serviceExport.getExportsById(this.page).subscribe((getExport: any) => {
       this.showExports = getExport;
-      this.paths = this.showExports.paths.map((path: string) => {
-        return this.base + path;
-      });
+      this.paths = this.showExports.paths;
       this.pathOfDeleteImage = this.showExports.paths;
       this.id = this.showExports.id;
       this.isHasUrgent = this.showExports.hasUrgent;

@@ -1,0 +1,131 @@
+<div class="empty-state no-attachments" *ngIf="!list.length">لا توجد مرفقات لهذا السجل</div>
+
+<div class="file-viewer" *ngIf="list.length" [class.expanded]="expanded" role="region" aria-label="عارض المرفقات">
+  <div class="fv-header">
+    <span class="file-kind" [attr.data-kind]="kind">{{ badges[kind] }}</span>
+    <span class="fv-name" [title]="nameOf(current)">{{ nameOf(current) }}</span>
+    <span class="fv-counter" *ngIf="list.length > 1">{{ index + 1 }} / {{ list.length }}</span>
+    <button *ngIf="expanded" type="button" class="btn-close" aria-label="إغلاق" title="إغلاق (Esc)"
+            (click)="setExpanded(false)"></button>
+  </div>
+
+  <div class="fv-stage" [attr.data-kind]="kind">
+    <button *ngIf="list.length > 1" type="button" class="fv-nav fv-prev" aria-label="المرفق السابق" (click)="prev()">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+        <path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/>
+      </svg>
+    </button>
+    <button *ngIf="list.length > 1" type="button" class="fv-nav fv-next" aria-label="المرفق التالي" (click)="next()">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+        <path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0"/>
+      </svg>
+    </button>
+
+    <div class="fv-status" *ngIf="state === 'loading'">
+      <span class="spinner-border" aria-hidden="true"></span>
+      <span>جاري تحميل الملف...</span>
+    </div>
+
+    <div class="fv-status" *ngIf="state === 'error'">
+      <span>{{ loadError }}</span>
+      <button type="button" class="btn btn-outline-secondary" (click)="download()">تنزيل الملف</button>
+    </div>
+
+    <div class="fv-content" [id]="printId" [hidden]="state !== 'ready'">
+      <img *ngIf="kind === 'image' && imageUrl" [src]="imageUrl" [alt]="nameOf(current)" (error)="fail()">
+
+      <iframe #pdfFrame *ngIf="kind === 'pdf' && pdfUrl" [src]="pdfUrl" [title]="nameOf(current)"></iframe>
+
+      <div #docxHost class="fv-docx" [hidden]="kind !== 'word' || !isDocx"></div>
+
+      <div class="fv-doc" *ngIf="kind === 'word' && !isDocx">
+        <p *ngFor="let paragraph of docParagraphs">{{ paragraph }}</p>
+        <p class="fv-note" *ngIf="!docParagraphs.length">المستند لا يحتوي على نص.</p>
+      </div>
+
+      <div class="fv-sheet" *ngIf="kind === 'excel' && sheets.length">
+        <div class="fv-sheet-tabs" *ngIf="sheets.length > 1" role="tablist">
+          <button *ngFor="let sheet of sheets; let s = index" type="button" role="tab"
+                  [class.active]="s === activeSheet" [attr.aria-selected]="s === activeSheet"
+                  (click)="activeSheet = s">{{ sheet.name }}</button>
+        </div>
+        <div class="fv-table-wrap" *ngIf="sheets[activeSheet] as sheet">
+          <table class="fv-table" *ngIf="sheet.rows.length; else emptySheet">
+            <thead>
+            <tr>
+              <th></th>
+              <th *ngFor="let column of sheet.columns">{{ column }}</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let row of sheet.rows; let r = index">
+              <th>{{ r + 1 }}</th>
+              <td *ngFor="let column of sheet.columns; let c = index">{{ row[c] }}</td>
+            </tr>
+            </tbody>
+          </table>
+          <ng-template #emptySheet><p class="fv-note">الورقة فارغة.</p></ng-template>
+          <p class="fv-note" *ngIf="sheet.truncated">
+            يتم عرض أول {{ maxSheetRows }} صف فقط. قم بتنزيل الملف لعرض جميع البيانات.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <ol class="fv-thumbs" *ngIf="list.length > 1">
+    <li *ngFor="let path of list; let i = index">
+      <button type="button" [class.active]="i === index" [title]="nameOf(path)" [attr.aria-current]="i === index ? 'true' : null"
+              (click)="select(i)">
+        <img *ngIf="kindOf(path) === 'image'; else badge" [src]="url(path)" alt="" loading="lazy">
+        <ng-template #badge><span class="file-kind" [attr.data-kind]="kindOf(path)">{{ badges[kindOf(path)] }}</span></ng-template>
+      </button>
+    </li>
+  </ol>
+
+  <div class="fv-toolbar">
+    <button type="button" class="btn btn-outline-secondary" (click)="setExpanded(!expanded)">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+        <path *ngIf="!expanded" d="M1.5 1a.5.5 0 0 0-.5.5v4a.5.5 0 0 1-1 0v-4A1.5 1.5 0 0 1 1.5 0h4a.5.5 0 0 1 0 1zM10 .5a.5.5 0 0 1 .5-.5h4A1.5 1.5 0 0 1 16 1.5v4a.5.5 0 0 1-1 0v-4a.5.5 0 0 0-.5-.5h-4a.5.5 0 0 1-.5-.5M.5 10a.5.5 0 0 1 .5.5v4a.5.5 0 0 0 .5.5h4a.5.5 0 0 1 0 1h-4A1.5 1.5 0 0 1 0 14.5v-4a.5.5 0 0 1 .5-.5m15 0a.5.5 0 0 1 .5.5v4a1.5 1.5 0 0 1-1.5 1.5h-4a.5.5 0 0 1 0-1h4a.5.5 0 0 0 .5-.5v-4a.5.5 0 0 1 .5-.5"/>
+        <path *ngIf="expanded" d="M5.5 0a.5.5 0 0 1 .5.5v4A1.5 1.5 0 0 1 4.5 6h-4a.5.5 0 0 1 0-1h4a.5.5 0 0 0 .5-.5v-4a.5.5 0 0 1 .5-.5m5 0a.5.5 0 0 1 .5.5v4a.5.5 0 0 0 .5.5h4a.5.5 0 0 1 0 1h-4A1.5 1.5 0 0 1 10 4.5v-4a.5.5 0 0 1 .5-.5M0 10.5a.5.5 0 0 1 .5-.5h4A1.5 1.5 0 0 1 6 11.5v4a.5.5 0 0 1-1 0v-4a.5.5 0 0 0-.5-.5h-4a.5.5 0 0 1-.5-.5m10 1a1.5 1.5 0 0 1 1.5-1.5h4a.5.5 0 0 1 0 1h-4a.5.5 0 0 0-.5.5v4a.5.5 0 0 1-1 0z"/>
+      </svg>
+      {{ expanded ? 'تصغير' : 'ملء الشاشة' }}
+    </button>
+
+    <button type="button" class="btn btn-outline-secondary" (click)="download()" [disabled]="downloading">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+        <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5"/>
+        <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z"/>
+      </svg>
+      تنزيل
+    </button>
+
+    <button *ngIf="kind === 'pdf'" type="button" class="btn btn-outline-secondary" (click)="printPdf()"
+            [disabled]="state !== 'ready'">
+      <ng-container *ngTemplateOutlet="printIcon"></ng-container>
+      طباعة
+    </button>
+    <button *ngIf="kind !== 'pdf'" type="button" class="btn btn-outline-secondary" ngxPrint
+            [printSectionId]="printId" [useExistingCss]="kind !== 'image'"
+            [printStyle]="kind === 'image' ? imagePrintStyle : {}" [disabled]="state !== 'ready'">
+      <ng-container *ngTemplateOutlet="printIcon"></ng-container>
+      طباعة
+    </button>
+
+    <ng-container *ngIf="deletePermission as permission">
+      <button *appCan="permission" type="button" class="btn btn-danger" (click)="confirmRemove()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+          <path d="M6.5 1h3a.5.5 0 0 1 .5.5v1H6v-1a.5.5 0 0 1 .5-.5M11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3A1.5 1.5 0 0 0 5 1.5v1H1.5a.5.5 0 0 0 0 1h.538l.853 10.66A2 2 0 0 0 4.885 16h6.23a2 2 0 0 0 1.994-1.84l.853-10.66h.538a.5.5 0 0 0 0-1zm1.958 1-.846 10.58a1 1 0 0 1-.997.92h-6.23a1 1 0 0 1-.997-.92L3.042 3.5zm-7.487 1a.5.5 0 0 1 .528.47l.5 8.5a.5.5 0 0 1-.998.06L5 5.03a.5.5 0 0 1 .47-.53Zm5.058 0a.5.5 0 0 1 .47.53l-.5 8.5a.5.5 0 1 1-.998-.06l.5-8.5a.5.5 0 0 1 .528-.47M8 4.5a.5.5 0 0 1 .5.5v8.5a.5.5 0 0 1-1 0V5a.5.5 0 0 1 .5-.5"/>
+        </svg>
+        حذف المرفق
+      </button>
+    </ng-container>
+  </div>
+</div>
+
+<ng-template #printIcon>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+    <path d="M2.5 8a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1"/>
+    <path d="M5 1a2 2 0 0 0-2 2v2H2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1v1a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1h1a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1V3a2 2 0 0 0-2-2zM4 3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2H4zm1 5a2 2 0 0 0-2 2v1H2a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v-1a2 2 0 0 0-2-2zm7 2v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1"/>
+  </svg>
+</ng-template>

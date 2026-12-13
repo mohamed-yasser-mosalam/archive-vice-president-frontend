@@ -3,7 +3,6 @@ import {ActivatedRoute, Router} from "@angular/router";
 import {FormControl, FormGroup} from "@angular/forms";
 import {ExportServiceService} from "../../../Services/ExportsServices/export-service.service";
 import {AuthenticationServiceService} from "../../../Services/Security/authentication-service.service";
-import baseUrl from "../../../url";
 
 @Component({
   selector: 'app-update-export',
@@ -12,7 +11,6 @@ import baseUrl from "../../../url";
 })
 export class UpdateExportComponent implements OnInit {
   pathOfDeleteImage: any
-  base = baseUrl + '/'
   showExports: any;
   paths: string[];
   id = this.routes.snapshot.params['id']
@@ -70,9 +68,7 @@ export class UpdateExportComponent implements OnInit {
   showExportFile() {
     this.exportService.getExportById(this.id).subscribe((getExport: any) => {
       this.showExports = getExport;
-      this.paths = this.showExports.paths.map((path: string) => {
-        return this.base + path;
-      });
+      this.paths = this.showExports.paths;
       this.pathOfDeleteImage = this.showExports.paths;
       this.no = this.showExports.no;
     })

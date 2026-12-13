@@ -4,7 +4,6 @@ import {DeandecisionService} from "../../../Services/DeanDecision/deandecision.s
 import {AuthenticationServiceService} from "../../../Services/Security/authentication-service.service";
 import {ActivatedRoute, Router} from "@angular/router";
 import {HttpClient} from "@angular/common/http";
-import baseUrl from "../../../url";
 
 @Component({
   selector: 'app-updatedeandecision',
@@ -13,7 +12,6 @@ import baseUrl from "../../../url";
 })
 export class UpdatedeandecisionComponent implements OnInit {
   pathOfDeleteImage: any
-  base = baseUrl + '/'
   page = this.routes.snapshot.params['page'];
   deanDecision: any;
   no: number;
@@ -62,9 +60,7 @@ export class UpdatedeandecisionComponent implements OnInit {
     this.deanDecisionService.getDeanDecisionByPage(this.page).subscribe((deanDecision: any) => {
       this.deanDecision = deanDecision;
       this.no = this.deanDecision.no;
-      this.paths = this.deanDecision.paths.map((path: string) => {
-        return this.base + path;
-      });
+      this.paths = this.deanDecision.paths;
       this.pathOfDeleteImage = this.deanDecision.paths;
       this.id = this.deanDecision.id
     })

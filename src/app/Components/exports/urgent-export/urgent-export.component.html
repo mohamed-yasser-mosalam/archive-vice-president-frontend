@@ -39,7 +39,7 @@
           <label for="num">ملف الحفظ</label>
           <small *ngIf="urgentForm.get('num')?.invalid">* مطلوب</small>
           <select type="text" required id="num" name="num" formControlName="num">
-            <option *ngFor="let i of allFiles" value="{{i.num}}">{{ i.name }} - {{ i.num }}</option>
+            <option *ngFor="let i of allFiles" value="{{i.num}}">{{ i.num }} - {{ i.name }}</option>
           </select>
         </div>
         <div class="input-data">

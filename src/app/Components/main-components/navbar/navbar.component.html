@@ -8,28 +8,7 @@
              autocomplete="off">
 
       <div class="global-search-panel" *ngIf="searchOpen && hasSearchTerm">
-        <div class="search-state" *ngIf="searching">
-          <span class="search-spinner"></span> جارٍ البحث...
-        </div>
-        <div class="search-state" *ngIf="!searching && searchGroups.length === 0">لا توجد نتائج</div>
-
-        <ng-container *ngIf="!searching">
-          <div class="search-group" *ngFor="let group of searchGroups">
-            <div class="search-group-label">{{ group.label }}</div>
-            <button type="button" class="search-result" *ngFor="let r of group.items"
-                    [class.disabled]="!r.editable" [attr.aria-disabled]="!r.editable"
-                    [title]="r.editable ? 'فتح السجل' : 'لا تملك صلاحية التعديل'"
-                    (click)="openResult(r)">
-              <span class="search-type">{{ r.typeLabel }}<ng-container *ngIf="r.number"> {{ r.number }}</ng-container></span>
-              <span class="search-text">
-                <span class="search-title" dir="auto">{{ r.title || '—' }}</span>
-                <span class="search-sub" dir="auto" *ngIf="r.subtitle">{{ r.subtitle }}</span>
-                <app-file-match *ngIf="r.file as f" [file]="f"></app-file-match>
-              </span>
-              <span class="search-date" *ngIf="r.date">{{ r.date }}</span>
-            </button>
-          </div>
-        </ng-container>
+        <app-search-results [results]="searchResults" [searching]="searching" (open)="openResult($event)"></app-search-results>
       </div>
     </div>
   </div>

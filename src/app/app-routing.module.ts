@@ -47,6 +47,7 @@ import {UserpaginationComponent} from './Components/authentication/users/userpag
 import {WelcomeComponent} from './Components/main-components/welcome/welcome.component'
 import {BackupManagementComponent} from './Components/main-components/backup-management/backup-management.component'
 import {ToolsComponent} from './Components/main-components/tools/tools.component'
+import {GlobalSearchPageComponent} from './Components/search/global-search-page/global-search-page.component'
 import {ImportFilesComponent} from './Components/imports/import-files/import-files.component'
 import {ExportFilesComponent} from './Components/exports/export-files/export-files.component'
 import {FileHasGoneComponent} from './Components/imports/file-has-gone/file-has-gone.component'
@@ -132,6 +133,7 @@ import {
 const routes: Routes = [
   {path: 'home', component: WelcomeComponent, canActivate: [CanActivate]},
   {path: 'tools', component: ToolsComponent, canActivate: [CanActivate]},
+  {path: 'global-search', component: GlobalSearchPageComponent, canActivate: [CanActivate]},
   {path: 'roles', component: RolesComponent, canActivate: [CanActivate, permissionGuard], data: {admin: true}},
   {path: 'backups', component: BackupManagementComponent, canActivate: [CanActivate, permissionGuard], data: {permission: 'BACKUP_READ'}},
   {path: 'get-all-imports', component: ImportFilesComponent, canActivate: [CanActivate, permissionGuard], data: {permission: 'IMPORT_READ'}},

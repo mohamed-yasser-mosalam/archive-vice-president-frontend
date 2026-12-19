@@ -32,6 +32,13 @@ export class ToolsComponent implements OnInit {
   ngOnInit(): void {
     const all: ToolSection[] = [
       {
+        title: 'البحث',
+        subtitle: 'البحث في جميع السنوات',
+        items: [
+          {title: 'البحث الشامل', description: 'البحث في سجلات جميع السنوات ومرفقاتها', icon: 'search', tone: 'tone-violet', link: '/global-search'},
+        ]
+      },
+      {
         title: 'دليل الاتصال',
         subtitle: 'أرقام التواصل داخل الكلية وخارجها',
         items: [

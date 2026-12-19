@@ -33,6 +33,13 @@ export type SearchArea = 'IMPORT' | 'EXPORT' | 'SPECIAL' | 'DEAN_DECISION' | 'IN
 /** Record id -> its first attachment whose text contains the table search text. */
 export type FileHits = Map<number, FileMatch>;
 
+/** URL opening a hit; the record page's file viewer opens the attachment named by ?file= instead of the first one. */
+export function resultUrl(result: SearchResult): string {
+  return result.file
+    ? `${result.route}${result.route.includes('?') ? '&' : '?'}file=${encodeURIComponent(result.file.path)}`
+    : result.route;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -44,6 +51,11 @@ export class GlobalSearchService {
   /** Current-year records matching {@code q}, in their fields or attachment text, in every module the user can read. */
   search(q: string): Observable<SearchResult[]> {
     return this.http.get<SearchResult[]>(`${baseUrl}/general/search`, {params: new HttpParams().set('q', q)});
+  }
+
+  /** Like {@link search}, over every year. */
+  searchAllYears(q: string): Observable<SearchResult[]> {
+    return this.http.get<SearchResult[]>(`${baseUrl}/general/search/all-years`, {params: new HttpParams().set('q', q)});
   }
 
   /** Records of {@code area}, of any year, whose PDF, Word or Excel attachments contain {@code q}. */

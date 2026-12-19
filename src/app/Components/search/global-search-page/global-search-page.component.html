@@ -1,0 +1,26 @@
+<div class="page page-narrow">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">البحث الشامل</h1>
+      <p class="page-subtitle">البحث في سجلات جميع السنوات ومرفقاتها</p>
+    </div>
+  </div>
+
+  <section class="card-panel" role="search">
+    <div class="panel-body">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" dir="rtl" autofocus autocomplete="off" [(ngModel)]="text" (input)="onInput()"
+               placeholder="بحث" aria-label="بحث في سجلات جميع السنوات ومرفقاتها">
+      </div>
+
+      <div class="empty-state" *ngIf="!hasTerm">اكتب حرفين على الأقل للبحث في جميع السنوات</div>
+      <div class="empty-state" *ngIf="hasTerm && failed && !searching">تعذر إجراء البحث، حاول مرة أخرى</div>
+      <ng-container *ngIf="hasTerm && (searching || !failed)">
+        <p class="search-note" *ngIf="truncated && !searching">تُعرض أحدث النتائج فقط من كل نوع، اكتب كلمات أكثر لتضييق البحث</p>
+        <app-search-results [results]="results" [searching]="searching" [showCounts]="true"
+                            (open)="open($event)"></app-search-results>
+      </ng-container>
+    </div>
+  </section>
+</div>

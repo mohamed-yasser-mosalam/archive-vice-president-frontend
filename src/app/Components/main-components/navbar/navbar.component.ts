@@ -1,7 +1,7 @@
 import {Component, ElementRef, HostBinding, HostListener, OnDestroy, OnInit} from '@angular/core';
 import {Subject, Subscription, of} from 'rxjs';
 import {catchError, debounceTime, filter, switchMap} from 'rxjs/operators';
-import {GlobalSearchService, SearchResult} from '../../../Services/search/global-search.service';
+import {GlobalSearchService, resultUrl, SearchResult} from '../../../Services/search/global-search.service';
 import {Router} from "@angular/router";
 import {FormControl} from "@angular/forms";
 import {OverlayContainer} from "@angular/cdk/overlay";
@@ -10,12 +10,6 @@ import {UserService} from "../../../Services/user/user.service";
 import baseUrl from "../../../url";
 import {TaskService} from "../../../Services/Task/task.service";
 import {DarkModeService} from "../../../Services/dark_mode/dark-mode.service";
-
-/** Results of one module, in the order the server returned them. */
-interface SearchGroup {
-  label: string;
-  items: SearchResult[];
-}
 
 @Component({
   selector: 'app-navbar',
@@ -27,7 +21,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
   searchText = '';
   searchOpen = false;
   searching = false;
-  searchGroups: SearchGroup[] = [];
+  searchResults: SearchResult[] = [];
   private searchTerms = new Subject<string>();
   private lastRequested = '';
   private searchSub?: Subscription;
@@ -78,7 +72,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
         return;
       }
       this.searching = false;
-      this.searchGroups = this.groupResults(results);
+      this.searchResults = results;
     });
   }
 
@@ -107,14 +101,8 @@ export class NavbarComponent implements OnInit, OnDestroy {
   }
 
   openResult(result: SearchResult): void {
-    if (!result.editable) {
-      return;
-    }
     this.closeSearch();
-    // The record page's file viewer opens the attachment named by ?file= instead of the first one.
-    const route = result.file
-      ? `${result.route}${result.route.includes('?') ? '&' : '?'}file=${encodeURIComponent(result.file.path)}`
-      : result.route;
+    const route = resultUrl(result);
     // Edit pages read their id once; moving between two records of the same page (e.g. /update-import/5 ->
     // /update-import/9) would reuse the component and keep -- and save -- the old record's form.
     // Leave the page first so the target is created fresh.
@@ -139,18 +127,5 @@ export class NavbarComponent implements OnInit, OnDestroy {
 
   private firstSegment(url: string): string {
     return url.split(/[/?#]/).filter(Boolean)[0] ?? '';
-  }
-
-  private groupResults(results: SearchResult[]): SearchGroup[] {
-    const groups: SearchGroup[] = [];
-    for (const r of results) {
-      let group = groups.find(g => g.label === r.typeLabel);
-      if (!group) {
-        group = {label: r.typeLabel, items: []};
-        groups.push(group);
-      }
-      group.items.push(r);
-    }
-    return groups;
   }
 }

@@ -1,7 +1,7 @@
 export type AttachmentKind = 'image' | 'pdf' | 'word' | 'excel';
 
 /** Must match spring.servlet.multipart.max-file-size on the backend. */
-export const MAX_ATTACHMENT_SIZE_MB = 5;
+export const MAX_ATTACHMENT_SIZE_MB = 10;
 
 const KIND_BY_EXTENSION: Record<string, AttachmentKind> = {
   png: 'image', jpg: 'image', jpeg: 'image', gif: 'image', bmp: 'image', webp: 'image',

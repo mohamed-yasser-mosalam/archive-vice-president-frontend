@@ -1,0 +1,36 @@
+.template-form {
+  margin-bottom: 20px;
+}
+
+.template-form .upload-box {
+  margin-bottom: 0;
+}
+
+.template-search {
+  max-width: 360px;
+  margin-bottom: 14px !important;
+}
+
+.file-kind {
+  margin-inline-end: 8px;
+}
+
+.table-card > .data-table tbody td.actions {
+  max-width: none;
+}
+
+.row-action {
+  width: auto;
+  padding: 0 10px;
+  white-space: nowrap;
+}
+
+.row-action + .row-action {
+  margin-inline-start: 6px;
+}
+
+.row-action[disabled],
+.btn[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

@@ -1,0 +1,73 @@
+<div class="page">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">النماذج</h1>
+      <p class="page-subtitle">نماذج جاهزة للتحميل، مثل نموذج الشكوى</p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn-primary" *appCan="'TEMPLATE_CREATE'" [disabled]="busy" (click)="openForm(null)">+ إضافة نموذج</button>
+    </div>
+  </div>
+
+  <form class="form-card template-form" *ngIf="formOpen" (ngSubmit)="save()">
+    <h2 class="form-title">{{ editing ? 'تعديل النموذج' : 'إضافة نموذج' }}</h2>
+    <div class="input-data">
+      <input id="template-name" type="text" name="name" maxlength="150" required [(ngModel)]="name">
+      <label for="template-name">اسم النموذج</label>
+    </div>
+    <div class="input-data">
+      <input id="template-description" type="text" name="description" maxlength="500" [(ngModel)]="description">
+      <label for="template-description">الوصف (اختياري)</label>
+    </div>
+    <div class="input-data">
+      <div class="upload-box">
+        <input #picker id="template-file" type="file" [accept]="accept" (change)="onFile(picker)">
+        <span class="upload-hint">Word، PDF، Excel — بحد أقصى {{ maxSizeMb }} ميجابايت</span>
+      </div>
+      <label for="template-file">{{ editing ? 'استبدال الملف (اختياري)' : 'الملف' }}</label>
+      <small *ngIf="fileError" role="alert">{{ fileError }}</small>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary" [disabled]="!canSave">حفظ</button>
+      <button type="button" class="btn btn-light" [disabled]="busy" (click)="closeForm()">إلغاء</button>
+    </div>
+  </form>
+
+  <input type="search" class="form-control template-search" name="query" aria-label="بحث باسم النموذج"
+         placeholder="بحث باسم النموذج..." [(ngModel)]="query" *ngIf="templates.length">
+
+  <div class="table-card">
+    <table class="data-table" *ngIf="filtered.length">
+      <thead>
+      <tr>
+        <th scope="col">الاسم</th>
+        <th scope="col">الوصف</th>
+        <th scope="col">الحجم</th>
+        <th scope="col">أضيف بواسطة</th>
+        <th scope="col">التاريخ</th>
+        <th scope="col">إجراءات</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let t of filtered">
+        <td class="cell-wide">
+          <span class="file-kind" [attr.data-kind]="kind(t.fileName)">{{ badges[kind(t.fileName)] }}</span>
+          {{ t.name }}
+        </td>
+        <td class="cell-wide">{{ t.description }}</td>
+        <td>{{ size(t.size) }}</td>
+        <td>{{ t.createdBy }}</td>
+        <td>{{ formatDate(t.createdDate) }}</td>
+        <td class="actions">
+          <button type="button" class="row-action" [disabled]="busy" (click)="download(t)">تحميل</button>
+          <button type="button" class="row-action" *appCan="'TEMPLATE_EDIT'" [disabled]="busy" (click)="openForm(t)">تعديل</button>
+          <button type="button" class="row-action row-action-danger" *appCan="'TEMPLATE_DELETE'" [disabled]="busy" (click)="remove(t)">حذف</button>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+    <div class="empty-state" *ngIf="loaded && !filtered.length">
+      {{ templates.length ? 'لا توجد نماذج بهذا الاسم' : 'لا توجد نماذج بعد' }}
+    </div>
+  </div>
+</div>

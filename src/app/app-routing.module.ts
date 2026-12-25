@@ -46,6 +46,7 @@ import {
 import {UserpaginationComponent} from './Components/authentication/users/userpagination/userpagination.component'
 import {WelcomeComponent} from './Components/main-components/welcome/welcome.component'
 import {BackupManagementComponent} from './Components/main-components/backup-management/backup-management.component'
+import {TemplatesComponent} from './Components/main-components/templates/templates.component';
 import {ToolsComponent} from './Components/main-components/tools/tools.component'
 import {GlobalSearchPageComponent} from './Components/search/global-search-page/global-search-page.component'
 import {ImportFilesComponent} from './Components/imports/import-files/import-files.component'
@@ -135,6 +136,7 @@ const routes: Routes = [
   {path: 'tools', component: ToolsComponent, canActivate: [CanActivate]},
   {path: 'global-search', component: GlobalSearchPageComponent, canActivate: [CanActivate]},
   {path: 'roles', component: RolesComponent, canActivate: [CanActivate, permissionGuard], data: {admin: true}},
+  {path: 'templates', component: TemplatesComponent, canActivate: [CanActivate, permissionGuard], data: {permission: 'TEMPLATE_READ'}},
   {path: 'backups', component: BackupManagementComponent, canActivate: [CanActivate, permissionGuard], data: {permission: 'BACKUP_READ'}},
   {path: 'get-all-imports', component: ImportFilesComponent, canActivate: [CanActivate, permissionGuard], data: {permission: 'IMPORT_READ'}},
   {path: 'get-all-exports', component: ExportFilesComponent, canActivate: [CanActivate, permissionGuard], data: {permission: 'EXPORT_READ'}},

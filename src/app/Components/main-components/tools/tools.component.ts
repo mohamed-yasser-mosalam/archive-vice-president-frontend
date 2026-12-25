@@ -39,6 +39,13 @@ export class ToolsComponent implements OnInit {
         ]
       },
       {
+        title: 'النماذج',
+        subtitle: 'نماذج جاهزة للتحميل',
+        items: [
+          {title: 'النماذج', description: 'حفظ وتحميل النماذج الجاهزة مثل نموذج الشكوى', icon: 'file', tone: 'tone-green', link: '/templates', permission: 'TEMPLATE_READ'},
+        ]
+      },
+      {
         title: 'دليل الاتصال',
         subtitle: 'أرقام التواصل داخل الكلية وخارجها',
         items: [

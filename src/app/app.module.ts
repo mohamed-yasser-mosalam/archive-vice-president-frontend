@@ -68,6 +68,7 @@ import {NavbarComponent} from "./Components/main-components/navbar/navbar.compon
 import {SidebarComponent} from "./Components/main-components/sidebar/sidebar.component";
 import {WelcomeComponent} from "./Components/main-components/welcome/welcome.component";
 import {BackupManagementComponent} from './Components/main-components/backup-management/backup-management.component';
+import {TemplatesComponent} from './Components/main-components/templates/templates.component';
 import {ToolsComponent} from "./Components/main-components/tools/tools.component";
 import {ExportFilesComponent} from "./Components/exports/export-files/export-files.component";
 import {ImportFilesComponent} from "./Components/imports/import-files/import-files.component";
@@ -153,6 +154,7 @@ export function loadPermissions(perms: PermissionService) {
     WelcomeComponent,
     ToolsComponent,
     BackupManagementComponent,
+    TemplatesComponent,
     ExportFilesComponent,
     ImportFilesComponent,
     LoginComponent,
